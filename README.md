@@ -36,20 +36,36 @@ This fork adds CISAI extensions on top of the CISAI local GUI:
 
 The default new-conversation card lets you choose a CISAI template before the Docker sandbox starts.
 
-### CISAI CLI
-The CLI is the primary way to drive CISAI operator agents from the terminal. On startup it prints the CISAI banner with a crimson→fire gradient, then exposes the orchestration commands. It is the engine that powers everything else below: instantiates the **Conductor** orchestrator, fans the brief out to the specialized agents, and prints the plan and each agent's output. The agents invoked are CISAI's own offensive subagents (spectre, breach, byte, ghost, shade, masque, bastion, anchor, deadeye, forge) — never the default OpenHands agents.
+### CISAI CLI (entorno interactivo)
+El CLI es el entorno principal para manejar los agentes ofensivos de CISAI desde la terminal. Al ejecutar `cisai` se imprime el banner (degradado carmesí→fuego) y, debajo, una lista de consejos; luego queda un prompt `cisai>` donde envías mensajes al orquestador, lanzas objetivos, revisas la última ejecución y ves qué agentes participaron. Es el motor que alimenta el resto: instancia el **Conductor**, reparte el brief a los subagentes propios de CISAI (spectre, breach, byte, ghost, shade, masque, bastion, anchor, deadeye, forge) — nunca los agentes por defecto de OpenHands.
 
-**Levantar la CLI** (desde la raíz del repo, con el paquete `openhands` en el `PYTHONPATH`):
+**Levantar el entorno** (desde la raíz del repo):
 
 ```bash
-# desde la raíz del repositorio
-python -m openhands.cisai.cli agents                                   # lista agentes y su propósito
-python -m openhands.cisai.cli templates                                 # lista plantillas de proyecto
-python -m openhands.cisai.cli run "footprint acme.com" --agent spectre # ejecuta un solo agente
-python -m openhands.cisai.cli run "breach acme.com" --template adversary_simulation  # fan-out completo
+pip install -e .            # habilita el comando cisai (una vez)
+cisai                        # entorno interactivo: banner + prompt
 ```
 
-Si prefieres el comando `cisai`, instala el paquete en modo editable (`pip install -e .`) y úsalo igual, reemplazando `python -m openhands.cisai.cli` por `cisai`.
+Sin instalar, equivale a:
+
+```bash
+python -m openhands.cisai.cli
+```
+
+**Comandos dentro del entorno:**
+
+```bash
+agents              # lista los agentes ofensivos y su propósito
+templates           # lista las plantillas de proyecto disponibles
+run <brief>         # ejecuta un objetivo (--agent X | --template Y)
+send <mensaje>      # envia un mensaje al orquestador (Conductor)
+status              # muestra la ultima ejecucion y agentes activos
+help / clear / exit # ayuda, limpiar pantalla, salir
+```
+
+También funciona en modo one-shot: `cisai run "footprint acme.com" --agent spectre`.
+
+View the source in this repo (`openhands/cisai/cli/`).
 
 View the source in this repo (`openhands/cisai/cli/`).
 

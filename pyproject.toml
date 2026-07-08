@@ -29,10 +29,12 @@ dependencies = [
   "bashlex>=0.18",
   "boto3",
   "browsergym-core==0.13.3",
+  "chromadb",
   "deprecated",
   "deprecation>=2.1",
   "dirhash",
   "docker",
+  "dspy-ai",
   "fastapi",
   "fastmcp>=3.2,<4",
   "gitpython>=3.1.49",
@@ -50,8 +52,6 @@ dependencies = [
   "json-repair",
   "jupyter-kernel-gateway",
   "kubernetes>=33.1",
-  "chromadb",
-  "dspy-ai",
   "langgraph",
   "letta",
   "libtmux>=0.46.2",
@@ -114,6 +114,8 @@ dependencies = [
 urls.Homepage = "https://github.com/CISAI/CISAI"
 urls.Repository = "https://github.com/CISAI/CISAI"
 
+scripts.cisai = "openhands.cisai.cli:main"
+
 [dependency-groups]
 dev = [
   "build",
@@ -158,6 +160,9 @@ packages = [
 include = [
   "skills/**/*",
 ]
+
+[tool.poetry.scripts]
+cisai = "openhands.cisai.cli:main"
 
 [tool.poetry.dependencies]
 python = "^3.12,<3.14"
