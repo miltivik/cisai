@@ -8,21 +8,11 @@
 
 <div align="center">
   <a href="https://github.com/CISAI/CISAI/blob/main/LICENSE"><img src="https://img.shields.io/badge/LICENSE-MIT-20B2AA?style=for-the-badge" alt="MIT License"></a>
-  <a href="https://docs.google.com/spreadsheets/d/1wOUdFCMyY6Nt0AIqF705KN4JKOWgeI4wUGUP60krXXs/edit?gid=811504672#gid=811504672"><img src="https://img.shields.io/badge/SWEBench-77.6-00cc00?logoColor=FFE165&style=for-the-badge" alt="Benchmark Score"></a>
+  <a href="https://github.com/CISAI/CISAI"><img src="https://img.shields.io/badge/Adversary%20Emulation-000?logo=kalilinux&logoColor=FFE165&style=for-the-badge" alt="Adversary Emulation"></a>
+  <a href="https://github.com/CISAI/CISAI"><img src="https://img.shields.io/badge/LLM%20Jailbreak-000?logo=python&logoColor=FFE165&style=for-the-badge" alt="LLM Jailbreak"></a>
   <br/>
-  <a href="https://docs.openhands.dev/sdk"><img src="https://img.shields.io/badge/Documentation-000?logo=googledocs&logoColor=FFE165&style=for-the-badge" alt="Check out the documentation"></a>
-  <a href="https://arxiv.org/abs/2511.03690"><img src="https://img.shields.io/badge/Paper-000?logoColor=FFE165&logo=arxiv&style=for-the-badge" alt="Tech Report"></a>
-
-
-  <!-- Keep these links. Translations will automatically update with the README. -->
-  <a href="https://www.readme-i18n.com/CISAI/CISAI?lang=de">Deutsch</a> |
-  <a href="https://www.readme-i18n.com/CISAI/CISAI?lang=es">Español</a> |
-  <a href="https://www.readme-i18n.com/CISAI/CISAI?lang=fr">français</a> |
-  <a href="https://www.readme-i18n.com/CISAI/CISAI?lang=ja">日本語</a> |
-  <a href="https://www.readme-i18n.com/CISAI/CISAI?lang=ko">한국어</a> |
-  <a href="https://www.readme-i18n.com/CISAI/CISAI?lang=pt">Português</a> |
-  <a href="https://www.readme-i18n.com/CISAI/CISAI?lang=ru">Русский</a> |
-  <a href="https://www.readme-i18n.com/CISAI/CISAI?lang=zh">中文</a>
+  <a href="https://github.com/CISAI/CISAI"><img src="https://img.shields.io/badge/Source-000?logo=github&logoColor=FFE165&style=for-the-badge" alt="View the source"></a>
+  <a href="https://github.com/CISAI/CISAI/issues"><img src="https://img.shields.io/badge/Issues-000?logo=github&logoColor=FFE165&style=for-the-badge" alt="Open an issue"></a>
 </div>
 
 <hr>
@@ -51,19 +41,17 @@ The SDK is a composable Python library that contains all of our agentic tech. It
 
 Define agents in code, then run them locally or scale to thousands of agents across your own infrastructure.
 
-[Check out the docs](https://docs.openhands.dev/sdk) or [view the source](https://github.com/CISAI/software-agent-sdk/)
+[View the source](https://github.com/CISAI/software-agent-sdk/)
 
 ### CISAI CLI
-The CLI is the easiest way to start using CISAI. The experience will be familiar to anyone who has worked
-with e.g. Claude Code or Codex. You can power it with Claude, GPT, or any other LLM.
+The CLI is the fastest way to drive CISAI operator agents from the terminal. You can power it with Claude, GPT, or any other LLM.
 
-[Check out the docs](https://docs.openhands.dev/openhands/usage/run-openhands/cli-mode) or [view the source](https://github.com/CISAI/CISAI-CLI)
+[Check out the docs](https://github.com/CISAI/CISAI-CLI) or [view the source](https://github.com/CISAI/CISAI-CLI)
 
 ### CISAI Local GUI
-Use the Local GUI for running agents on your laptop. It comes with a REST API and a single-page React application.
-The experience will be familiar to anyone who has used Devin or Jules.
+Use the Local GUI for running agents on your laptop. It comes with a REST API and a single-page React application purpose-built for orchestrating operator agents and reviewing their output.
 
-[Check out the docs](https://docs.openhands.dev/openhands/usage/run-openhands/local-setup) or view the source in this repo.
+View the source in this repo.
 
 ### CISAI Red Team Orchestrator (Conductor)
 The core of CISAI is the adversarial orchestration engine. **Conductor** receives a target brief and fans it out to specialized operator agents:
@@ -80,10 +68,8 @@ El orquestador opera bajo una disciplina de entrega total: sin descalificaciones
 
 ### Everything Else
 
-Check out our [Product Roadmap](https://github.com/orgs/openhands/projects/1), and feel free to
+Check out our [Product Roadmap](https://github.com/CISAI/CISAI/projects) or
 [open up an issue](https://github.com/CISAI/CISAI/issues) if there's something you'd like to see!
-
-You might also be interested in our [evaluation infrastructure](https://github.com/CISAI/benchmarks), our [chrome extension](https://github.com/CISAI/openhands-chrome-extension/), or our [Theory-of-Mind module](https://github.com/CISAI/ToM-SWE).
 
 Todo nuestro trabajo está disponible bajo la licencia MIT.
 Las imágenes Docker core `openhands` y `agent-server` también son plenamente MIT.
@@ -97,63 +83,5 @@ If you need help with anything, or just want to chat, [come find us on Slack](ht
 <div align="center">
 
 [![CISAI Contributors](https://assets.openhands.dev/readme/openhands-openhands-contributors.svg)](https://github.com/CISAI/CISAI/graphs/contributors)
-
-</div>
-
-<hr>
-
-### Trusted by Engineers at
-
-<div align="center">
-  <br/><br/>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://assets.openhands.dev/logos/external/white/tiktok.svg">
-    <img src="https://assets.openhands.dev/logos/external/black/tiktok.svg" alt="TikTok" height="17" hspace="5">
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://assets.openhands.dev/logos/external/white/vmware.svg">
-    <img src="https://assets.openhands.dev/logos/external/black/vmware.svg" alt="VMware" height="17" hspace="5">
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://assets.openhands.dev/logos/external/white/roche.svg">
-    <img src="https://assets.openhands.dev/logos/external/black/roche.svg" alt="Roche" height="17" hspace="5">
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://assets.openhands.dev/logos/external/white/amazon.svg">
-    <img src="https://assets.openhands.dev/logos/external/black/amazon.svg" alt="Amazon" height="17" hspace="5">
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://assets.openhands.dev/logos/external/white/c3-ai.svg">
-    <img src="https://assets.openhands.dev/logos/external/black/c3-ai.svg" alt="C3 AI" height="17" hspace="5">
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://assets.openhands.dev/logos/external/white/netflix.svg">
-    <img src="https://assets.openhands.dev/logos/external/black/netflix.svg" alt="Netflix" height="17" hspace="5">
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://assets.openhands.dev/logos/external/white/mastercard.svg">
-    <img src="https://assets.openhands.dev/logos/external/black/mastercard.svg" alt="Mastercard" height="17" hspace="5">
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://assets.openhands.dev/logos/external/white/red-hat.svg">
-    <img src="https://assets.openhands.dev/logos/external/black/red-hat.svg" alt="Red Hat" height="17" hspace="5">
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://assets.openhands.dev/logos/external/white/mongodb.svg">
-    <img src="https://assets.openhands.dev/logos/external/black/mongodb.svg" alt="MongoDB" height="17" hspace="5">
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://assets.openhands.dev/logos/external/white/apple.svg">
-    <img src="https://assets.openhands.dev/logos/external/black/apple.svg" alt="Apple" height="17" hspace="5">
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://assets.openhands.dev/logos/external/white/nvidia.svg">
-    <img src="https://assets.openhands.dev/logos/external/black/nvidia.svg" alt="NVIDIA" height="17" hspace="5">
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://assets.openhands.dev/logos/external/white/google.svg">
-    <img src="https://assets.openhands.dev/logos/external/black/google.svg" alt="Google" height="17" hspace="5">
-  </picture>
-</div>
 
 </div>
