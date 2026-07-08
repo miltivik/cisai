@@ -34,7 +34,7 @@ class DelegateRequest(BaseModel):
 
 @router.get('/agents')
 async def get_agents() -> dict[str, list[dict[str, Any]]]:
-    templates_by_agent = {name: [] for name in AGENTS}
+    templates_by_agent: dict[str, list[str]] = {name: [] for name in AGENTS}
     for template in list_templates():
         for agent_name in template['agents']:
             if agent_name in templates_by_agent:
