@@ -37,7 +37,7 @@ This fork adds CISAI extensions on top of the CISAI local GUI:
 The default new-conversation card lets you choose a CISAI template before the Docker sandbox starts.
 
 ### CISAI CLI (entorno interactivo)
-El CLI es el entorno principal para manejar los agentes ofensivos de CISAI desde la terminal. Al ejecutar `cisai` se imprime el banner (degradado carmesí→fuego) y, debajo, una lista de consejos; luego queda un prompt `cisai>` donde envías mensajes al orquestador, lanzas objetivos, revisas la última ejecución y ves qué agentes participaron. Es el motor que alimenta el resto: instancia el **Conductor**, reparte el brief a los subagentes propios de CISAI (spectre, breach, byte, ghost, shade, masque, bastion, anchor, deadeye, forge) — nunca los agentes por defecto de OpenHands.
+El CLI es el entorno principal para manejar los agentes ofensivos de CISAI desde la terminal. Al ejecutar `cisai` se imprime el banner (degradado carmesí→fuego) y, debajo, una lista de consejos; luego queda un prompt `cisai>` donde envías mensajes al orquestador, lanzas objetivos, revisas la última ejecución y ves qué agentes participaron. El entorno usa `prompt-toolkit`: historial persistente (↑/↓ para repetir), autocompletado de comandos y agentes, y una barra inferior con la ayuda rápida. Es el motor que alimenta el resto: instancia el **Conductor**, reparte el brief a los subagentes propios de CISAI (spectre, breach, byte, ghost, shade, masque, bastion, anchor, deadeye, forge) — nunca los agentes por defecto de OpenHands.
 
 **Levantar el entorno** (desde la raíz del repo):
 

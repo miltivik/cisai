@@ -1,12 +1,27 @@
 from __future__ import annotations
 
 import argparse
+import os
 import shlex
+import sys
 from typing import Any, Sequence
 
 from openhands.cisai.orchestrator.agents import AGENTS, get_agent
 from openhands.cisai.orchestrator.conductor import Conductor
 from openhands.cisai.templates import list_templates
+
+try:
+    from prompt_toolkit import PromptSession
+    from prompt_toolkit.auto_suggest import AutoSuggestFromHistory
+    from prompt_toolkit.completion import WordCompleter
+    from prompt_toolkit.formatted_text import HTML
+    from prompt_toolkit.history import FileHistory
+
+    _HAS_PT = True
+except (
+    Exception
+):  # ponytail: prompt-toolkit is a dep; fallback keeps the CLI usable headless
+    _HAS_PT = False
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -98,25 +113,25 @@ def _print_status(state: dict[str, Any]) -> None:
         print(f'  - {out}')
 
 
-def _dispatch_line(line: str, state: dict[str, Any]) -> None:
+def _handle_line(line: str, state: dict[str, Any]) -> bool:
     if line in ('exit', 'quit', ':q'):
         print('[cisai] sesion finalizada.')
-        raise SystemExit(0)
+        return True
     if line == 'help':
         _print_tips()
-        return
+        return False
     if line == 'agents':
         _print_agents()
-        return
+        return False
     if line in ('templates', 'projects'):
         _print_templates()
-        return
+        return False
     if line == 'status':
         _print_status(state)
-        return
+        return False
     if line == 'clear':
         print('\x1b[2J\x1b[H', end='')
-        return
+        return False
 
     tokens = shlex.split(line)
     cmd = tokens[0]
@@ -137,7 +152,7 @@ def _dispatch_line(line: str, state: dict[str, Any]) -> None:
         task = ' '.join(task_parts)
         if not task:
             print('[cisai] uso: run <brief> [--agent X] [--template Y]')
-            return
+            return False
         result = _run_task(task, template, agent)
         state['plan'] = result['plan']
         state['events'] = result['events']
@@ -145,12 +160,47 @@ def _dispatch_line(line: str, state: dict[str, Any]) -> None:
         msg = ' '.join(tokens[1:])
         if not msg:
             print('[cisai] uso: send <mensaje>')
-            return
+            return False
         result = _run_task(msg, None, None)
         state['plan'] = [f'[conductor] {msg}']
         state['events'] = result['events']
     else:
         print(f'[cisai] comando desconocido: {cmd} (escribe help)')
+    return False
+
+
+def _interactive_plain(state: dict[str, Any]) -> int:
+    while True:
+        try:
+            line = input('cisai> ').strip()
+        except (EOFError, KeyboardInterrupt):
+            print('\n[cisai] sesion finalizada.')
+            return 0
+        if _handle_line(line, state):
+            return 0
+
+
+def _build_completer() -> WordCompleter:
+    words = [
+        'agents',
+        'templates',
+        'run',
+        'send',
+        'status',
+        'help',
+        'clear',
+        'exit',
+        *sorted(AGENTS),
+        *(t['id'] for t in list_templates()),
+    ]
+    return WordCompleter(words)
+
+
+def _bottom_toolbar() -> HTML:
+    return HTML(
+        'CISAI · <b>run/send &lt;brief&gt;</b> · agents: spectre, breach, byte… '
+        '· <b>exit</b> para salir'
+    )
 
 
 def interactive() -> int:
@@ -160,17 +210,24 @@ def interactive() -> int:
     _print_tips()
     print()
     state: dict[str, Any] = {'plan': [], 'events': []}
+
+    # ponytail: prompt-toolkit needs a real console; fall back to plain input when piped/non-TTY.
+    if not _HAS_PT or not sys.stdin.isatty():
+        return _interactive_plain(state)
+
+    session: Any = PromptSession(
+        history=FileHistory(os.path.expanduser('~/.cisai_history')),
+        auto_suggest=AutoSuggestFromHistory(),
+        completer=_build_completer(),
+        bottom_toolbar=_bottom_toolbar,
+    )
     while True:
         try:
-            line = input('cisai> ').strip()
-        except (EOFError, KeyboardInterrupt):
+            line = session.prompt('cisai> ').strip()
+        except (KeyboardInterrupt, EOFError):
             print('\n[cisai] sesion finalizada.')
             return 0
-        if not line:
-            continue
-        try:
-            _dispatch_line(line, state)
-        except SystemExit:
+        if _handle_line(line, state):
             return 0
 
 
