@@ -1,6 +1,7 @@
 import { useQueryClient } from "@tanstack/react-query";
 import React from "react";
 import { useTranslation } from "react-i18next";
+import { Textarea } from "@heroui/react";
 import { I18nKey } from "#/i18n/declaration";
 import { useCreateSecret } from "#/hooks/mutation/use-create-secret";
 import { useUpdateSecret } from "#/hooks/mutation/use-update-secret";
@@ -134,16 +135,19 @@ export function SecretForm({
       {mode === "add" && (
         <label className="flex flex-col gap-2.5 w-full max-w-[680px]">
           <span className="text-sm">{t(I18nKey.FORM$VALUE)}</span>
-          <textarea
+          <Textarea
             data-testid="value-input"
             name="secret-value"
-            required
-            className={cn(
-              "resize-none",
-              "bg-tertiary border border-[#717888] rounded-sm p-2 placeholder:italic placeholder:text-tertiary-alt",
-              "disabled:bg-[#2D2F36] disabled:border-[#2D2F36] disabled:cursor-not-allowed",
-            )}
-            rows={8}
+            isRequired
+            minRows={8}
+            disableAutosize
+            classNames={{
+              input: cn(
+                "resize-none",
+                "bg-tertiary! border border-[#717888]! rounded-sm! p-2! placeholder:italic! placeholder:text-tertiary-alt!",
+                "disabled:bg-[#2D2F36]! disabled:border-[#2D2F36]! disabled:cursor-not-allowed!",
+              ),
+            }}
           />
         </label>
       )}

@@ -8,7 +8,7 @@ interface InteractiveChipProps {
 
 /**
  * Small clickable chip component for actions like "Add"
- * Uses gray background with black text
+ * Uses semantic tokens so the chip follows the active theme.
  */
 export function InteractiveChip({
   children,
@@ -22,8 +22,8 @@ export function InteractiveChip({
       data-testid={testId}
       onClick={onClick}
       className={cn(
-        "bg-[#E4E4E4] px-2 rounded-[100px] text-black text-sm text-center font-semibold cursor-pointer",
-        "hover:bg-[#D4D4D4] transition-colors",
+        "bg-accent px-2 rounded-[100px] text-accent-foreground text-sm text-center font-semibold cursor-pointer",
+        "hover:bg-accent/80 transition-colors",
         className,
       )}
     >

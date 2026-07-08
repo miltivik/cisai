@@ -97,7 +97,7 @@ export function Dropdown({
     <div className="relative w-full" data-testid={testId}>
       <div
         className={cn(
-          "bg-tertiary border border-[#717888] rounded w-full p-2",
+          "bg-input border border-input-border rounded w-full p-2",
           "flex items-center gap-2",
           isDisabled && "cursor-not-allowed opacity-60",
           className,

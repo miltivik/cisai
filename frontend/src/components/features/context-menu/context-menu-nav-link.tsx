@@ -22,7 +22,7 @@ export function ContextMenuNavLink({
   const { to, icon, text } = item;
 
   const iconEl = React.cloneElement(icon, {
-    className: "text-white",
+    className: "text-foreground",
     width: 16,
     height: 16,
     size: 16,
@@ -36,7 +36,7 @@ export function ContextMenuNavLink({
       : undefined;
     return (
       <Tooltip content={tooltip} placement="right">
-        <div className="flex items-center gap-2 p-2 opacity-40 cursor-not-allowed rounded w-full text-xs">
+        <div className="flex items-center gap-2 p-2 text-muted-foreground opacity-40 cursor-not-allowed rounded w-full text-xs">
           {iconEl}
           {t(text as I18nKey)}
         </div>
@@ -48,7 +48,7 @@ export function ContextMenuNavLink({
     <Link
       to={to}
       onClick={onClick}
-      className="flex items-center gap-2 p-2 cursor-pointer hover:bg-white/10 hover:text-white rounded w-full text-xs"
+      className="flex items-center gap-2 p-2 cursor-pointer text-foreground hover:bg-accent rounded w-full text-xs"
     >
       {iconEl}
       {t(text as I18nKey)}

@@ -1,10 +1,10 @@
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { I18nKey } from "#/i18n/declaration";
-import TachometerFastIcon from "#/icons/tachometer-fast.svg?react";
-import PrStatusIcon from "#/icons/pr-status.svg?react";
-import DocumentIcon from "#/icons/document.svg?react";
-import WaterIcon from "#/icons/u-water.svg?react";
+import KeyIcon from "#/icons/key.svg?react";
+import ServerIcon from "#/icons/server.svg?react";
+import CircuitIcon from "#/icons/u-circuit.svg?react";
+import CodeTagIcon from "#/icons/code-tag.svg?react";
 
 export type Suggestion = { label: I18nKey | string; value: string };
 
@@ -19,13 +19,13 @@ export function SuggestionItem({ suggestion, onClick }: SuggestionItemProps) {
   const itemIcon = useMemo(() => {
     switch (suggestion.label) {
       case "INCREASE_TEST_COVERAGE":
-        return <TachometerFastIcon width={24} height={24} color="#fff" />;
+        return <KeyIcon width={24} height={24} />;
       case "AUTO_MERGE_PRS":
-        return <PrStatusIcon width={19} height={20} color="#fff" />;
+        return <ServerIcon width={24} height={24} />;
       case "FIX_README":
-        return <DocumentIcon width={24} height={24} color="#fff" />;
+        return <CircuitIcon width={24} height={24} />;
       case "CLEAN_DEPENDENCIES":
-        return <WaterIcon width={24} height={24} color="#fff" />;
+        return <CodeTagIcon width={24} height={24} />;
       default:
         return null;
     }
@@ -34,13 +34,13 @@ export function SuggestionItem({ suggestion, onClick }: SuggestionItemProps) {
   return (
     <button
       type="button"
-      className="list-none border border-[#525252] rounded-[15px] hover:bg-tertiary flex-1 flex items-center justify-center cursor-pointer gap-[10px] h-[55px] px-4"
+      className="list-none border border-border rounded-[15px] hover:bg-accent flex-1 flex items-center justify-center cursor-pointer gap-[10px] h-[55px] px-4"
       onClick={() => onClick(suggestion.value)}
     >
       {itemIcon}
       <span
         data-testid="suggestion"
-        className="text-[15px] font-normal leading-5 text-[#DEDFE0] text-center cursor-pointer"
+        className="text-[15px] font-normal leading-5 text-foreground text-center cursor-pointer"
       >
         {t(suggestion.label)}
       </span>

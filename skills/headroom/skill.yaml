@@ -1,0 +1,5 @@
+name: headroom
+description: Break high-level work into assignable subtasks with dependencies.
+agents:
+  - conductor
+entrypoint: README.md

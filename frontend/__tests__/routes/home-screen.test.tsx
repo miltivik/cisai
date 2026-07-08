@@ -13,48 +13,51 @@ import AuthService from "#/api/auth-service/auth-service.api";
 import MainApp from "#/routes/root-layout";
 import { MOCK_DEFAULT_USER_SETTINGS } from "#/mocks/handlers";
 
-const { DEFAULT_FEATURE_FLAGS, useIsAuthedMock, useConfigMock, mockUseAppMode } = vi.hoisted(
-  () => {
-    const defaultFeatureFlags = {
-      enable_billing: false,
-      hide_llm_settings: false,
-      enable_jira: false,
-      enable_jira_dc: false,
-      enable_linear: false,
-      hide_users_page: false,
-      hide_billing_page: false,
-      hide_integrations_page: false,
-      enable_onboarding: false,
-    };
+const {
+  DEFAULT_FEATURE_FLAGS,
+  useIsAuthedMock,
+  useConfigMock,
+  mockUseAppMode,
+} = vi.hoisted(() => {
+  const defaultFeatureFlags = {
+    enable_billing: false,
+    hide_llm_settings: false,
+    enable_jira: false,
+    enable_jira_dc: false,
+    enable_linear: false,
+    hide_users_page: false,
+    hide_billing_page: false,
+    hide_integrations_page: false,
+    enable_onboarding: false,
+  };
 
-    return {
-      DEFAULT_FEATURE_FLAGS: defaultFeatureFlags,
-      useIsAuthedMock: vi.fn().mockReturnValue({
-        data: true,
-        isLoading: false,
-        isFetching: false,
-        isError: false,
-      }),
-      useConfigMock: vi.fn().mockReturnValue({
-        data: {
-          app_mode: "oss",
-          feature_flags: defaultFeatureFlags,
-        },
-        isLoading: false,
-      }),
-      mockUseAppMode: vi.fn().mockReturnValue({
-        isOss: true,
-        isSaas: false,
-        isCloud: false,
-        isSelfHosted: false,
-        isEnterpriseSelfHosted: false,
-        isEnterpriseCloud: false,
-        appMode: "oss",
-        deploymentMode: undefined,
-      }),
-    };
-  },
-);
+  return {
+    DEFAULT_FEATURE_FLAGS: defaultFeatureFlags,
+    useIsAuthedMock: vi.fn().mockReturnValue({
+      data: true,
+      isLoading: false,
+      isFetching: false,
+      isError: false,
+    }),
+    useConfigMock: vi.fn().mockReturnValue({
+      data: {
+        app_mode: "oss",
+        feature_flags: defaultFeatureFlags,
+      },
+      isLoading: false,
+    }),
+    mockUseAppMode: vi.fn().mockReturnValue({
+      isOss: true,
+      isSaas: false,
+      isCloud: false,
+      isSelfHosted: false,
+      isEnterpriseSelfHosted: false,
+      isEnterpriseCloud: false,
+      appMode: "oss",
+      deploymentMode: undefined,
+    }),
+  };
+});
 
 vi.mock("#/hooks/query/use-is-authed", () => ({
   useIsAuthed: () => useIsAuthedMock(),
@@ -65,16 +68,17 @@ vi.mock("#/hooks/query/use-config", () => ({
 }));
 
 vi.mock("#/hooks/use-app-mode", () => ({
-  useAppMode: () => mockUseAppMode() ?? {
-    isOss: true,
-    isSaas: false,
-    isCloud: false,
-    isSelfHosted: false,
-    isEnterpriseSelfHosted: false,
-    isEnterpriseCloud: false,
-    appMode: "oss",
-    deploymentMode: undefined,
-  },
+  useAppMode: () =>
+    mockUseAppMode() ?? {
+      isOss: true,
+      isSaas: false,
+      isCloud: false,
+      isSelfHosted: false,
+      isEnterpriseSelfHosted: false,
+      isEnterpriseCloud: false,
+      appMode: "oss",
+      deploymentMode: undefined,
+    },
 }));
 
 const RouterStub = createRoutesStub([
@@ -105,12 +109,18 @@ const RouterStub = createRoutesStub([
 const selectRepository = async (repoName: string) => {
   const repoConnector = screen.getByTestId("repo-connector");
 
-  // First select the provider
+  // First select the provider. The NativeActionDropdown renders the trigger
+  // button inside the wrapper identified by data-testid="git-provider-dropdown".
   const providerDropdown = await waitFor(() =>
     screen.getByTestId("git-provider-dropdown"),
   );
-  await userEvent.click(providerDropdown);
-  await userEvent.click(screen.getByText("GitHub"));
+  await userEvent.click(
+    within(providerDropdown).getByTestId("dropdown-trigger"),
+  );
+  const providerMenu = await screen.findByRole("menu");
+  await userEvent.click(
+    within(providerMenu).getByRole("menuitemradio", { name: "GitHub" }),
+  );
 
   // Then select the repository
   const repoInput = within(repoConnector).getByTestId("git-repo-dropdown");
@@ -658,7 +668,10 @@ describe("HomepageCTA visibility", () => {
       isError: false,
     });
     useConfigMock.mockReturnValue({
-      data: { app_mode: "saas", feature_flags: { ...DEFAULT_FEATURE_FLAGS, deployment_mode: "cloud" } },
+      data: {
+        app_mode: "saas",
+        feature_flags: { ...DEFAULT_FEATURE_FLAGS, deployment_mode: "cloud" },
+      },
       isLoading: false,
     });
     mockUseAppMode.mockReturnValue({
@@ -734,7 +747,9 @@ describe("HomepageCTA visibility", () => {
 
     await screen.findByTestId("home-screen");
 
-    expect(screen.queryByTestId("homepage-cta-learn-more")).not.toBeInTheDocument();
+    expect(
+      screen.queryByTestId("homepage-cta-learn-more"),
+    ).not.toBeInTheDocument();
   });
 
   it("should not show HomepageCTA in SaaS Self-hosted mode", async () => {
@@ -745,7 +760,13 @@ describe("HomepageCTA visibility", () => {
       isError: false,
     });
     useConfigMock.mockReturnValue({
-      data: { app_mode: "saas", feature_flags: { ...DEFAULT_FEATURE_FLAGS, deployment_mode: "self_hosted" } },
+      data: {
+        app_mode: "saas",
+        feature_flags: {
+          ...DEFAULT_FEATURE_FLAGS,
+          deployment_mode: "self_hosted",
+        },
+      },
       isLoading: false,
     });
     mockUseAppMode.mockReturnValue({
@@ -764,7 +785,10 @@ describe("HomepageCTA visibility", () => {
       posthog_client_key: "test-posthog-key",
       providers_configured: ["github"],
       auth_url: "https://auth.example.com",
-      feature_flags: { ...DEFAULT_FEATURE_FLAGS, deployment_mode: "self_hosted" },
+      feature_flags: {
+        ...DEFAULT_FEATURE_FLAGS,
+        deployment_mode: "self_hosted",
+      },
       maintenance_start_time: null,
       recaptcha_site_key: null,
       faulty_models: [],
@@ -777,7 +801,8 @@ describe("HomepageCTA visibility", () => {
 
     await screen.findByTestId("home-screen");
 
-    expect(screen.queryByTestId("homepage-cta-learn-more")).not.toBeInTheDocument();
+    expect(
+      screen.queryByTestId("homepage-cta-learn-more"),
+    ).not.toBeInTheDocument();
   });
-
 });

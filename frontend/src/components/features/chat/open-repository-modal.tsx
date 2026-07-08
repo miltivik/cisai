@@ -106,7 +106,7 @@ export function OpenRepositoryModal({
           </div>
 
           <div className="flex items-center justify-between">
-            <span className="text-sm text-white font-normal leading-[22px]">
+            <span className="text-sm text-foreground font-normal leading-[22px]">
               {t(I18nKey.CONVERSATION$SELECT_OR_INSERT_LINK)}
             </span>
             {providers.length > 1 && (

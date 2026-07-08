@@ -17,7 +17,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response,
 from fastapi.responses import JSONResponse, StreamingResponse
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from openhands.agent_server.models import Success
+from openhands.agent_server.models import Success, TextContent
 from openhands.analytics import get_analytics_service, resolve_analytics_context
 from openhands.app_server.app_conversation.app_conversation_info_service import (
     AppConversationInfoService,
@@ -84,6 +84,7 @@ from openhands.app_server.utils.dependencies import get_dependencies
 from openhands.app_server.utils.docker_utils import (
     replace_localhost_hostname_for_docker,
 )
+from openhands.cisai.memory import get_memory_store
 from openhands.sdk.skills import KeywordTrigger, TaskTrigger
 from openhands.sdk.workspace.remote.async_remote_workspace import AsyncRemoteWorkspace
 
@@ -563,6 +564,26 @@ async def send_message_to_conversation(
             timeout=30.0,
         )
         response.raise_for_status()
+        try:
+            text_parts = [
+                item.text
+                for item in request.content
+                if isinstance(item, TextContent)
+            ]
+            get_memory_store().record_event(
+                str(conversation_id),
+                'user',
+                'message',
+                {'text': '\n'.join(text_parts)[:4000], 'run': request.run},
+            )
+            get_memory_store().record_event(
+                str(conversation_id),
+                'conductor',
+                'trace',
+                'User message forwarded to the sandbox agent runtime.',
+            )
+        except Exception:
+            logger.debug('Failed to persist CISAI message trace', exc_info=True)
     except httpx.HTTPStatusError as e:
         logger.error(
             f'Agent server returned error when sending message: '

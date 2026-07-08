@@ -67,11 +67,11 @@ export function PlanPreview({
   }
 
   return (
-    <div className="bg-[#25272d] border border-[#597FF4] rounded-[12px] w-full mt-2">
+    <div className="bg-card text-card-foreground border border-primary rounded-[12px] w-full mt-2">
       {/* Header */}
-      <div className="border-b border-[#525252] flex h-[41px] items-center px-2 gap-1">
-        <LessonPlanIcon width={18} height={18} color="#9299aa" />
-        <Typography.Text className="font-medium text-[11px] text-white tracking-[0.11px] leading-4">
+      <div className="border-b border-border flex h-[41px] items-center px-2 gap-1">
+        <LessonPlanIcon width={18} height={18} color="var(--color-basic)" />
+        <Typography.Text className="font-medium text-[11px] text-foreground tracking-[0.11px] leading-4">
           {t(I18nKey.COMMON$PLAN_MD)}
         </Typography.Text>
         <div className="flex-1" />
@@ -81,17 +81,17 @@ export function PlanPreview({
           className="flex items-center gap-1 hover:opacity-80 transition-opacity cursor-pointer"
           data-testid="plan-preview-view-button"
         >
-          <Typography.Text className="font-medium text-[11px] text-white tracking-[0.11px] leading-4">
+          <Typography.Text className="font-medium text-[11px] text-foreground tracking-[0.11px] leading-4">
             {t(I18nKey.COMMON$VIEW)}
           </Typography.Text>
-          <ArrowUpRight className="text-white" size={18} />
+          <ArrowUpRight className="text-foreground" size={18} />
         </button>
       </div>
 
       {/* Content */}
       <div
         data-testid="plan-preview-content"
-        className="flex flex-col gap-[10px] p-4 text-[15px] text-white leading-[29px]"
+        className="flex flex-col gap-[10px] p-4 text-[15px] text-foreground leading-[29px]"
       >
         {truncatedContent && (
           <>
@@ -105,7 +105,7 @@ export function PlanPreview({
               <button
                 type="button"
                 onClick={handleViewClick}
-                className="text-[#4a67bd] cursor-pointer hover:underline text-left"
+                className="text-primary cursor-pointer hover:underline text-left"
                 data-testid="plan-preview-read-more-button"
               >
                 {t(I18nKey.COMMON$READ_MORE)}
@@ -116,22 +116,22 @@ export function PlanPreview({
       </div>
 
       {/* Footer */}
-      <div className="border-t border-[#525252] flex h-[54px] items-center justify-start px-4">
+      <div className="border-t border-border flex h-[54px] items-center justify-start px-4">
         <button
           type="button"
           onClick={handleBuildClick}
           disabled={isBuildDisabled}
           className={cn(
-            "bg-white flex items-center justify-center h-[26px] px-2 rounded-[4px] w-[93px] transition-opacity",
+            "bg-primary text-primary-foreground flex items-center justify-center h-[26px] px-2 rounded-[4px] w-[93px] transition-opacity",
             isBuildDisabled
               ? "opacity-50 cursor-not-allowed"
               : "hover:opacity-90 cursor-pointer",
           )}
           data-testid="plan-preview-build-button"
         >
-          <Typography.Text className="font-medium text-[14px] text-black leading-5">
+          <Typography.Text className="font-medium text-[14px] text-primary-foreground leading-5">
             {t(I18nKey.COMMON$BUILD)}{" "}
-            <Typography.Text className="font-medium text-black">
+            <Typography.Text className="font-medium text-primary-foreground">
               ⌘↩
             </Typography.Text>
           </Typography.Text>

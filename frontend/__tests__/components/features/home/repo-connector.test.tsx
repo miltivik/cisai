@@ -106,8 +106,11 @@ describe("RepoConnector", () => {
     const providerDropdown = await waitFor(() =>
       screen.getByTestId("git-provider-dropdown"),
     );
-    await userEvent.click(providerDropdown);
-    await userEvent.click(screen.getByText("GitHub"));
+    await userEvent.click(
+      within(providerDropdown).getByTestId("dropdown-trigger"),
+    );
+    const providerMenu = await screen.findByRole("menu");
+    await userEvent.click(within(providerMenu).getByText("GitHub"));
 
     // Then interact with the repository dropdown
     const repoInput = await waitFor(() =>
@@ -150,8 +153,11 @@ describe("RepoConnector", () => {
     const providerDropdown = await waitFor(() =>
       screen.getByTestId("git-provider-dropdown"),
     );
-    await userEvent.click(providerDropdown);
-    await userEvent.click(screen.getByText("GitHub"));
+    await userEvent.click(
+      within(providerDropdown).getByTestId("dropdown-trigger"),
+    );
+    const providerMenu = await screen.findByRole("menu");
+    await userEvent.click(within(providerMenu).getByText("GitHub"));
 
     // Then select the repository
     const repoInput = await waitFor(() =>
@@ -207,8 +213,11 @@ describe("RepoConnector", () => {
     const providerDropdown = await waitFor(() =>
       screen.getByTestId("git-provider-dropdown"),
     );
-    await userEvent.click(providerDropdown);
-    await userEvent.click(screen.getByText("GitHub"));
+    await userEvent.click(
+      within(providerDropdown).getByTestId("dropdown-trigger"),
+    );
+    const providerMenu = await screen.findByRole("menu");
+    await userEvent.click(within(providerMenu).getByText("GitHub"));
 
     // Then open the repository dropdown
     const repoInput = await waitFor(() =>
@@ -254,8 +263,11 @@ describe("RepoConnector", () => {
     const providerDropdown = await waitFor(() =>
       screen.getByTestId("git-provider-dropdown"),
     );
-    await userEvent.click(providerDropdown);
-    await userEvent.click(screen.getByText("GitLab"));
+    await userEvent.click(
+      within(providerDropdown).getByTestId("dropdown-trigger"),
+    );
+    const providerMenu = await screen.findByRole("menu");
+    await userEvent.click(within(providerMenu).getByText("GitLab"));
 
     // Then open the repository dropdown
     const repoInput = await waitFor(() =>
@@ -298,8 +310,11 @@ describe("RepoConnector", () => {
     const providerDropdown = await waitFor(() =>
       screen.getByTestId("git-provider-dropdown"),
     );
-    await userEvent.click(providerDropdown);
-    await userEvent.click(screen.getByText("GitHub"));
+    await userEvent.click(
+      within(providerDropdown).getByTestId("dropdown-trigger"),
+    );
+    const providerMenu = await screen.findByRole("menu");
+    await userEvent.click(within(providerMenu).getByText("GitHub"));
 
     // Then open the repository dropdown
     const repoInput = await waitFor(() =>
@@ -372,8 +387,11 @@ describe("RepoConnector", () => {
     const providerDropdown = await waitFor(() =>
       screen.getByTestId("git-provider-dropdown"),
     );
-    await userEvent.click(providerDropdown);
-    await userEvent.click(screen.getByText("GitHub"));
+    await userEvent.click(
+      within(providerDropdown).getByTestId("dropdown-trigger"),
+    );
+    const providerMenu = await screen.findByRole("menu");
+    await userEvent.click(within(providerMenu).getByText("GitHub"));
 
     // Then select the repository
     const repoInput = await waitFor(() =>
@@ -408,6 +426,7 @@ describe("RepoConnector", () => {
       undefined,
       undefined,
       undefined,
+      undefined,
     );
   });
 
@@ -416,7 +435,7 @@ describe("RepoConnector", () => {
       V1ConversationService,
       "createConversation",
     );
-    createConversationSpy.mockImplementation(() => new Promise(() => { })); // Never resolves to keep loading state
+    createConversationSpy.mockImplementation(() => new Promise(() => {})); // Never resolves to keep loading state
     const retrieveUserGitRepositoriesSpy = vi.spyOn(
       GitService,
       "retrieveUserGitRepositories",
@@ -443,8 +462,11 @@ describe("RepoConnector", () => {
     const providerDropdown = await waitFor(() =>
       screen.getByTestId("git-provider-dropdown"),
     );
-    await userEvent.click(providerDropdown);
-    await userEvent.click(screen.getByText("GitHub"));
+    await userEvent.click(
+      within(providerDropdown).getByTestId("dropdown-trigger"),
+    );
+    const providerMenu = await screen.findByRole("menu");
+    await userEvent.click(within(providerMenu).getByText("GitHub"));
 
     // Then select the repository
     const repoInput = await waitFor(() =>

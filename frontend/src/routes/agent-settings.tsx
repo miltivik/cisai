@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { AxiosError } from "axios";
 import { useTranslation } from "react-i18next";
+import { Textarea } from "@heroui/react";
 import { BrandButton } from "#/components/features/settings/brand-button";
 import { LlmSettingsInputsSkeleton } from "#/components/features/settings/llm-settings/llm-settings-inputs-skeleton";
 import { SettingsDropdownInput } from "#/components/features/settings/settings-dropdown-input";
@@ -309,17 +310,22 @@ export default function AgentSettingsScreen() {
               <Typography.Text className="text-sm">
                 {t(I18nKey.SETTINGS$MCP_COMMAND)}
               </Typography.Text>
-              <textarea
+              <Textarea
                 data-testid="agent-command-input"
-                className="bg-tertiary border border-[#717888] rounded-sm p-2 text-sm font-mono text-white placeholder:italic placeholder:text-[#717888] min-h-[60px] resize-y focus:outline-none focus:border-white"
                 value={commandText}
                 placeholder={commandPlaceholder}
-                onChange={(e) => {
-                  setCommandText(e.target.value);
+                minRows={2}
+                disableAutosize
+                onValueChange={(next) => {
+                  setCommandText(next);
                   setIsDirty(true);
                 }}
+                classNames={{
+                  input:
+                    "bg-tertiary! border border-input-border! rounded-sm! p-2! text-sm! font-mono! text-white! placeholder:italic! placeholder:text-muted-foreground! min-h-[60px]! resize-y! focus:outline-none! focus:border-white!",
+                }}
               />
-              <Typography.Text className="text-xs text-[#717888]">
+              <Typography.Text className="text-xs text-muted-foreground">
                 {t(I18nKey.SETTINGS$AGENT_COMMAND_HINT)}
               </Typography.Text>
             </div>
@@ -337,7 +343,7 @@ export default function AgentSettingsScreen() {
                   setIsDirty(true);
                 }}
               />
-              <Typography.Text className="text-xs text-[#717888]">
+              <Typography.Text className="text-xs text-muted-foreground">
                 {t(I18nKey.SETTINGS$AGENT_MODEL_HINT)}
               </Typography.Text>
             </div>

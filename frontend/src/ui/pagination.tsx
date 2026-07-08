@@ -99,7 +99,7 @@ export function Pagination({
             className={cn(
               "min-w-[32px] h-8 px-2 text-sm rounded-md transition-colors cursor-pointer",
               currentPage === page
-                ? "bg-org-button text-white font-medium"
+                ? "bg-org-button text-primary-foreground font-medium"
                 : "text-tertiary-alt hover:bg-org-border",
             )}
             aria-current={currentPage === page ? "page" : undefined}

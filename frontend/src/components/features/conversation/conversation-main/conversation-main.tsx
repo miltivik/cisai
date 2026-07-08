@@ -5,6 +5,7 @@ import { ResizeHandle } from "../../../ui/resize-handle";
 import { useResizablePanels } from "#/hooks/use-resizable-panels";
 import { useConversationStore } from "#/stores/conversation-store";
 import { useBreakpoint } from "#/hooks/use-breakpoint";
+import { AgentPanel } from "../agent-panel";
 
 function getMobileChatPanelClass(isRightPanelShown: boolean) {
   return isRightPanelShown ? "h-160" : "flex-1";
@@ -51,7 +52,7 @@ export function ConversationMain() {
         {/* Chat Panel - always mounted, styled differently for mobile/desktop */}
         <div
           className={cn(
-            "flex flex-col bg-base overflow-hidden",
+            "flex flex-col bg-background text-foreground overflow-hidden",
             isMobile
               ? getMobileChatPanelClass(isRightPanelShown)
               : "transition-all duration-300 ease-in-out",
@@ -65,9 +66,19 @@ export function ConversationMain() {
               : undefined
           }
         >
-          <ChatInterfaceWrapper
-            isRightPanelShown={!isMobile && isRightPanelShown}
-          />
+          <div
+            className={cn(
+              "flex min-h-0 flex-1 overflow-hidden",
+              isMobile ? "flex-col" : "flex-row",
+            )}
+          >
+            <div className="min-w-0 flex-1">
+              <ChatInterfaceWrapper
+                isRightPanelShown={!isMobile && isRightPanelShown}
+              />
+            </div>
+            <AgentPanel />
+          </div>
         </div>
 
         {/* Resize Handle - only shown on desktop when right panel is visible */}

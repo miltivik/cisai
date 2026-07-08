@@ -30,7 +30,7 @@ export function SettingsNavigation({
       {/* Mobile backdrop */}
       {isMobileMenuOpen && (
         <div
-          className="fixed inset-0 bg-black bg-opacity-50 z-40 md:hidden"
+          className="fixed inset-0 bg-overlay z-40 md:hidden"
           onClick={onCloseMobileMenu}
         />
       )}
@@ -40,7 +40,7 @@ export function SettingsNavigation({
         className={cn(
           "flex flex-col gap-6 transition-transform duration-300 ease-in-out",
           // Mobile: full screen overlay with dark background matching desktop
-          "fixed inset-0 z-50 w-full bg-[#050505] p-4 transform md:transform-none",
+          "fixed inset-0 z-50 w-full bg-background p-4 transform md:transform-none",
           isMobileMenuOpen ? "translate-x-0" : "-translate-x-full",
           // Desktop: static sidebar
           "md:relative md:translate-x-0 md:w-64 md:p-0 md:bg-transparent",

@@ -14,8 +14,8 @@ export function ChatAddFileButton({
     <button
       type="button"
       className={cn(
-        "h-[25px] relative shrink-0 w-[13px] cursor-pointer transition-all duration-200 hover:scale-110 active:scale-95",
-        disabled && "cursor-not-allowed",
+        "h-[25px] relative shrink-0 w-[13px] cursor-pointer text-foreground transition-all duration-200 hover:scale-110 active:scale-95",
+        disabled && "cursor-not-allowed text-muted-foreground",
       )}
       data-name="Shape"
       data-testid="paperclip-icon"
@@ -23,7 +23,7 @@ export function ChatAddFileButton({
     >
       <PaperclipIcon
         className="block max-w-none w-[13px] h-[25px]"
-        color={disabled ? "#959CB2" : "white"}
+        color="currentColor"
       />
     </button>
   );

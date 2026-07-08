@@ -36,19 +36,19 @@ export function ConversationTabTitle({
   const isBuildDisabled = isAgentRunning || !planContent;
 
   return (
-    <div className="flex flex-row items-center justify-between border-b border-[#474A54] py-2 px-3">
-      <span className="text-xs font-medium text-white">{title}</span>
+    <div className="flex flex-row items-center justify-between border-b border-border py-2 px-3">
+      <span className="text-xs font-medium text-foreground">{title}</span>
       {conversationKey === "editor" && (
         <button
           type="button"
-          className="flex w-[26px] py-1 justify-center items-center gap-[10px] rounded-[7px] hover:enabled:bg-[#474A54] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+          className="flex w-[26px] py-1 justify-center items-center gap-[10px] rounded-[7px] text-foreground hover:enabled:bg-accent cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           onClick={handleRefresh}
           disabled={isFetching}
         >
           <RefreshIcon
             width={12.75}
             height={15}
-            color="#ffffff"
+            color="currentColor"
             className={isFetching ? "animate-spin" : ""}
           />
         </button>
@@ -59,14 +59,14 @@ export function ConversationTabTitle({
           onClick={handleBuildPlanClick}
           disabled={isBuildDisabled}
           className={cn(
-            "flex items-center justify-center h-5 min-w-17 px-2 rounded bg-white transition-opacity",
+            "flex items-center justify-center h-5 min-w-17 px-2 rounded bg-primary text-primary-foreground transition-opacity",
             isBuildDisabled
               ? "opacity-50 cursor-not-allowed"
               : "hover:opacity-90 cursor-pointer",
           )}
           data-testid="planner-tab-build-button"
         >
-          <Typography.Text className="text-black text-[11px] font-medium leading-5">
+          <Typography.Text className="text-primary-foreground text-[11px] font-medium leading-5">
             {t(I18nKey.COMMON$BUILD)} ⌘↩
           </Typography.Text>
         </button>

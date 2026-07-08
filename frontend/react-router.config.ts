@@ -16,14 +16,19 @@ const unpackClientDirectory = async () => {
   const clientDir = path.resolve(buildDir, "client");
 
   const files = await fs.promises.readdir(clientDir);
-  await Promise.all(
-    files.map((file) =>
-      fs.promises.rename(
-        path.resolve(clientDir, file),
-        path.resolve(buildDir, file),
-      ),
-    ),
-  );
+  for (const file of files) {
+    const source = path.resolve(clientDir, file);
+    const destination = path.resolve(buildDir, file);
+    try {
+      await fs.promises.rename(source, destination);
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== "EPERM") {
+        throw error;
+      }
+      await fs.promises.cp(source, destination, { recursive: true });
+      await fs.promises.rm(source, { recursive: true, force: true });
+    }
+  }
 
   await fs.promises.rmdir(clientDir);
 };

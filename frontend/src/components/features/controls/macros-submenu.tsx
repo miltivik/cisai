@@ -3,10 +3,10 @@ import { ContextMenu } from "#/ui/context-menu";
 import { ContextMenuListItem } from "../context-menu/context-menu-list-item";
 import { ToolsContextMenuIconText } from "./tools-context-menu-icon-text";
 
-import TachometerFastIcon from "#/icons/tachometer-fast.svg?react";
-import PrStatusIcon from "#/icons/pr-status.svg?react";
-import DocumentIcon from "#/icons/document.svg?react";
-import WaterIcon from "#/icons/u-water.svg?react";
+import KeyIcon from "#/icons/key.svg?react";
+import ServerIcon from "#/icons/server.svg?react";
+import CircuitIcon from "#/icons/u-circuit.svg?react";
+import CodeTagIcon from "#/icons/code-tag.svg?react";
 import { I18nKey } from "#/i18n/declaration";
 import { useConversationStore } from "#/stores/conversation-store";
 import { REPO_SUGGESTIONS } from "#/utils/suggestions/repo-suggestions";
@@ -48,7 +48,7 @@ export function MacrosSubmenu({ onClose }: MacrosSubmenuProps) {
         className={contextMenuListItemClassName}
       >
         <ToolsContextMenuIconText
-          icon={<TachometerFastIcon width={16} height={16} />}
+          icon={<KeyIcon width={16} height={16} />}
           text={t(I18nKey.INCREASE_TEST_COVERAGE)}
           className={CONTEXT_MENU_ICON_TEXT_CLASSNAME}
         />
@@ -60,7 +60,7 @@ export function MacrosSubmenu({ onClose }: MacrosSubmenuProps) {
         className={contextMenuListItemClassName}
       >
         <ToolsContextMenuIconText
-          icon={<DocumentIcon width={16} height={16} />}
+          icon={<CircuitIcon width={16} height={16} />}
           text={t(I18nKey.FIX_README)}
           className={CONTEXT_MENU_ICON_TEXT_CLASSNAME}
         />
@@ -72,7 +72,7 @@ export function MacrosSubmenu({ onClose }: MacrosSubmenuProps) {
         className={contextMenuListItemClassName}
       >
         <ToolsContextMenuIconText
-          icon={<PrStatusIcon width={16} height={16} />}
+          icon={<ServerIcon width={16} height={16} />}
           text={t(I18nKey.AUTO_MERGE_PRS)}
           className={CONTEXT_MENU_ICON_TEXT_CLASSNAME}
         />
@@ -84,7 +84,7 @@ export function MacrosSubmenu({ onClose }: MacrosSubmenuProps) {
         className={contextMenuListItemClassName}
       >
         <ToolsContextMenuIconText
-          icon={<WaterIcon width={16} height={16} />}
+          icon={<CodeTagIcon width={16} height={16} />}
           text={t(I18nKey.CLEAN_DEPENDENCIES)}
           className={CONTEXT_MENU_ICON_TEXT_CLASSNAME}
         />

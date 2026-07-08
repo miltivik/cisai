@@ -260,3 +260,7 @@ runtime_*.tar
 test-results
 .sessions
 .eval_sessions
+
+# local config/databases (ponytail: machine-specific, not shared)
+.kilo/
+.openhands/cisai_memory.sqlite3

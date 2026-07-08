@@ -4,13 +4,13 @@ import { cn } from "#/utils/utils";
 const typographyVariants = cva("", {
   variants: {
     variant: {
-      h1: "text-[32px] text-white font-bold leading-5",
-      h2: "text-xl font-semibold leading-6 -tracking-[0.02em] text-white",
-      h3: "text-sm font-semibold text-gray-300",
-      span: "text-sm font-normal text-white leading-5.5",
-      p: "text-sm font-normal text-white leading-5.5",
+      h1: "text-[32px] text-foreground font-bold leading-5",
+      h2: "text-xl font-semibold leading-6 -tracking-[0.02em] text-foreground",
+      h3: "text-sm font-semibold text-muted-foreground",
+      span: "text-sm font-normal text-foreground leading-5.5",
+      p: "text-sm font-normal text-foreground leading-5.5",
       codeBlock:
-        "font-mono text-sm leading-relaxed text-gray-300 whitespace-pre-wrap",
+        "font-mono text-sm leading-relaxed text-muted-foreground whitespace-pre-wrap",
     },
   },
   defaultVariants: {

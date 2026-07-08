@@ -7,6 +7,11 @@ interface ContextMenuContainerProps {
   onClose: () => void;
   testId?: string;
   className?: string;
+  // Optional ref whose contained elements should NOT be treated as
+  // outside the menu when clicked. Useful when the menu's trigger
+  // (e.g. the avatar that toggles the menu) lives outside the menu's
+  // own DOM but should not dismiss the menu.
+  outsideClickIgnoreRef?: React.RefObject<HTMLElement | null>;
 }
 
 export function ContextMenuContainer({
@@ -14,8 +19,11 @@ export function ContextMenuContainer({
   onClose,
   testId,
   className,
+  outsideClickIgnoreRef,
 }: ContextMenuContainerProps) {
-  const ref = useClickOutsideElement<HTMLDivElement>(onClose);
+  const ref = useClickOutsideElement<HTMLDivElement>(onClose, {
+    ignoreRef: outsideClickIgnoreRef,
+  });
 
   return (
     <div
@@ -24,8 +32,8 @@ export function ContextMenuContainer({
       className={cn(
         // Base styling - same for ALL modes (SaaS, OSS, mobile, desktop)
         "absolute rounded-[12px] p-[25px]",
-        "bg-[#050505] border border-[#242424]",
-        "text-white overflow-hidden z-[9999]",
+        "bg-popover border border-border",
+        "text-popover-foreground overflow-hidden z-[9999]",
         "context-menu-box-shadow",
         // Positioning
         "right-0 md:right-auto md:left-full md:bottom-0",

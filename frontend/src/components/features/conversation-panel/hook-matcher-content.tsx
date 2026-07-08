@@ -12,18 +12,18 @@ export function HookMatcherContent({ matcher }: HookMatcherContentProps) {
   const { t } = useTranslation();
 
   return (
-    <div className="mb-4 p-3 bg-gray-800 rounded-md">
+    <div className="mb-4 p-3 bg-muted rounded-md">
       <div className="mb-2">
-        <Typography.Text className="text-sm font-semibold text-gray-300">
+        <Typography.Text className="text-sm font-semibold text-muted-foreground">
           {t(I18nKey.HOOKS_MODAL$MATCHER)}
         </Typography.Text>
-        <Typography.Text className="ml-2 px-2 py-1 text-xs rounded-full bg-blue-900">
+        <Typography.Text className="ml-2 px-2 py-1 text-xs rounded-full bg-accent text-accent-foreground">
           {matcher.matcher}
         </Typography.Text>
       </div>
 
       <div className="mt-3">
-        <Typography.Text className="text-sm font-semibold text-gray-300 mb-2">
+        <Typography.Text className="text-sm font-semibold text-muted-foreground mb-2">
           {t(I18nKey.HOOKS_MODAL$COMMANDS)}
         </Typography.Text>
         {(matcher.hooks ?? []).map((hook, index) => (
@@ -42,7 +42,7 @@ export function HookMatcherContent({ matcher }: HookMatcherContentProps) {
             >
               {hook.command}
             </Pre>
-            <div className="flex gap-4 mt-1 text-xs text-gray-400">
+            <div className="flex gap-4 mt-1 text-xs text-muted-foreground">
               <span>{t(I18nKey.HOOKS_MODAL$TYPE, { type: hook.type })}</span>
               <span>
                 {t(I18nKey.HOOKS_MODAL$TIMEOUT, { timeout: hook.timeout })}

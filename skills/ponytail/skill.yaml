@@ -1,0 +1,6 @@
+name: ponytail
+description: Advanced local file operations: sort, batch rename, and duplicate discovery.
+agents:
+  - byte
+entrypoint: skills/ponytail/SKILL.md
+

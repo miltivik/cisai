@@ -5,7 +5,7 @@
   },
   "license": "MIT",
   "version": "1.0.0-beta.9",
-  "description": "OpenHands UI Components",
+  "description": "CISAI UI Components",
   "keywords": [
     "openhands",
     "ui",
@@ -34,12 +34,12 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/OpenHands/OpenHands.git",
+    "url": "https://github.com/CISAI/CISAI.git",
     "directory": "openhands-ui"
   },
   "homepage": "https://www.all-hands.dev/",
   "bugs": {
-    "url": "https://github.com/OpenHands/OpenHands/issues"
+    "url": "https://github.com/CISAI/CISAI/issues"
   },
   "devDependencies": {
     "@chromatic-com/storybook": "^4.0.0",

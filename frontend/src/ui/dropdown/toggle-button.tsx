@@ -19,7 +19,7 @@ export function ToggleButton({
       data-testid="dropdown-trigger"
       {...getToggleButtonProps({
         disabled: isDisabled,
-        className: cn("text-white", isDisabled && "cursor-not-allowed"),
+        className: cn("text-foreground", isDisabled && "cursor-not-allowed"),
       })}
     >
       <ChevronDown

@@ -31,6 +31,7 @@ from openhands.app_server.sandbox.sandbox_models import SandboxInfo
 from openhands.app_server.user.user_context import UserContext
 from openhands.app_server.utils.auth import looks_like_jwt
 from openhands.app_server.utils.git import ensure_valid_git_branch_name
+from openhands.cisai.templates import get_template_setup_command
 from openhands.sdk import Agent, LLMSummarizingCondenser
 from openhands.sdk.context import AgentContext
 from openhands.sdk.llm import LLM
@@ -261,6 +262,9 @@ class AppConversationServiceBase(AppConversationService, ABC):
         project_dir = get_project_dir(
             workspace.working_dir, task.request.selected_repository
         )
+        template_command = get_template_setup_command(task.request.project_template)
+        if template_command:
+            await workspace.execute_command(template_command, project_dir)
 
         task.status = AppConversationStartTaskStatus.RUNNING_SETUP_SCRIPT
         yield task

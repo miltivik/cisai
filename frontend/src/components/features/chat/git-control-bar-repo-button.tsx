@@ -40,8 +40,8 @@ export function GitControlBarRepoButton({
         target="_blank"
         rel="noopener noreferrer"
         className={cn(
-          "group flex flex-row items-center justify-between gap-2 pl-2.5 pr-2.5 py-1 rounded-[100px] flex-1 truncate relative",
-          "border border-[#525252] bg-transparent hover:border-[#454545] cursor-pointer",
+          "group flex flex-row items-center justify-between gap-2 pl-2.5 pr-2.5 py-1 rounded-[100px] flex-1 truncate relative text-foreground",
+          "border border-border bg-transparent hover:border-input-border cursor-pointer",
         )}
       >
         <div className="w-3 h-3 flex items-center justify-center flex-shrink-0">
@@ -51,7 +51,7 @@ export function GitControlBarRepoButton({
           />
         </div>
         <div
-          className="font-normal text-white text-sm leading-5 truncate flex-1 min-w-0"
+          className="font-normal text-sm leading-5 truncate flex-1 min-w-0"
           title={buttonText}
         >
           {buttonText}
@@ -67,18 +67,18 @@ export function GitControlBarRepoButton({
       onClick={onClick}
       disabled={disabled}
       className={cn(
-        "group flex flex-row items-center justify-between gap-2 pl-2.5 pr-2.5 py-1 rounded-[100px] flex-1 truncate relative min-w-[170px]",
-        "border border-[rgba(71,74,84,0.50)] bg-transparent",
+        "group flex flex-row items-center justify-between gap-2 pl-2.5 pr-2.5 py-1 rounded-[100px] flex-1 truncate relative min-w-[170px] text-foreground",
+        "border border-border bg-transparent",
         disabled
           ? "cursor-not-allowed opacity-50"
-          : "cursor-pointer hover:border-[#454545]",
+          : "cursor-pointer hover:border-input-border",
       )}
     >
       <div className="w-3 h-3 flex items-center justify-center flex-shrink-0">
-        <RepoForkedIcon width={12} height={12} color="white" />
+        <RepoForkedIcon width={12} height={12} color="currentColor" />
       </div>
       <div
-        className="font-normal text-white text-sm leading-5 truncate flex-1 min-w-0"
+        className="font-normal text-sm leading-5 truncate flex-1 min-w-0"
         title={buttonText}
       >
         {buttonText}

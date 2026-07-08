@@ -4,6 +4,7 @@ export const LOCAL_STORAGE_KEYS = {
   ENTERPRISE_FORM_SAAS: "openhands_enterprise_form_saas",
   ENTERPRISE_FORM_SELF_HOSTED: "openhands_enterprise_form_self_hosted",
   SELECTED_ORG: "openhands_selected_org",
+  THEME: "cisai_theme",
 };
 
 // Login methods

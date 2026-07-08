@@ -22,8 +22,8 @@ export function TabButton({
       className={cn(
         "px-4 py-2 font-medium border-b-2 transition-colors",
         isActive
-          ? "border-primary text-gray-100"
-          : "border-transparent hover:text-gray-700 dark:hover:text-gray-300",
+          ? "border-primary text-foreground"
+          : "border-transparent text-muted-foreground hover:text-foreground",
         disabled && "opacity-50 cursor-not-allowed",
         className,
       )}

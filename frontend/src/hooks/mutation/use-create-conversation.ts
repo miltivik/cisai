@@ -15,6 +15,7 @@ interface CreateConversationVariables {
   conversationInstructions?: string;
   parentConversationId?: string;
   agentType?: "default" | "plan";
+  projectTemplate?: string;
   plugins?: PluginSpec[];
 }
 
@@ -42,6 +43,7 @@ export const useCreateConversation = () => {
         conversationInstructions,
         parentConversationId,
         agentType,
+        projectTemplate,
         plugins,
       } = variables;
 
@@ -56,6 +58,7 @@ export const useCreateConversation = () => {
         undefined, // trigger - set by backend when applicable
         parentConversationId,
         agentType,
+        projectTemplate,
         plugins,
       );
 

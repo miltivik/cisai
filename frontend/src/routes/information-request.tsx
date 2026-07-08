@@ -130,7 +130,7 @@ export default function InformationRequest() {
           <Typography.H1 className={cn("text-2xl font-bold")}>
             {t(I18nKey.ENTERPRISE$GET_OPENHANDS_TITLE)}
           </Typography.H1>
-          <Typography.Text className={cn("text-[#8C8C8C] max-w-lg")}>
+          <Typography.Text className={cn("text-muted-foreground max-w-lg")}>
             {t(I18nKey.ENTERPRISE$GET_OPENHANDS_SUBTITLE)}
           </Typography.Text>
         </div>
@@ -138,7 +138,9 @@ export default function InformationRequest() {
         {/* Cards */}
         <div className={cn("w-full flex flex-col md:flex-row gap-4")}>
           <EnterpriseCard
-            icon={<CloudIcon className={cn("w-10 h-10 text-[#8C8C8C]")} />}
+            icon={
+              <CloudIcon className={cn("w-10 h-10 text-muted-foreground")} />
+            }
             title={t(I18nKey.ENTERPRISE$SAAS_TITLE)}
             description={t(I18nKey.ENTERPRISE$SAAS_DESCRIPTION)}
             features={saasFeatures}
@@ -161,7 +163,7 @@ export default function InformationRequest() {
           aria-label={t(I18nKey.COMMON$BACK)}
           className={cn(
             "px-6 py-2.5 text-sm rounded-sm",
-            "bg-[#050505] text-white border border-[#242424]",
+            "bg-[#050505] text-white border border-border",
             "hover:bg-white hover:text-black transition-colors",
           )}
         >

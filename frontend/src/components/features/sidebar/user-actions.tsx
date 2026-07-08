@@ -4,7 +4,6 @@ import { UserAvatar } from "./user-avatar";
 import { useMe } from "#/hooks/query/use-me";
 import { UserContextMenu } from "../user/user-context-menu";
 import { InviteOrganizationMemberModal } from "../org/invite-organization-member-modal";
-import { cn } from "#/utils/utils";
 
 interface UserActionsProps {
   user?: { avatar_url: string };
@@ -21,74 +20,122 @@ export function UserActions({ user, isLoading }: UserActionsProps) {
   const [menuResetCount, setMenuResetCount] = React.useState(0);
   const [inviteMemberModalIsOpen, setInviteMemberModalIsOpen] =
     React.useState(false);
-  const hideTimeoutRef = React.useRef<number | null>(null);
+  const containerRef = React.useRef<HTMLDivElement>(null);
+  const [menuPosition, setMenuPosition] = React.useState<{
+    top: number;
+    left: number;
+  } | null>(null);
 
-  // Clean up timeout on unmount
-  React.useEffect(
-    () => () => {
-      if (hideTimeoutRef.current) {
-        clearTimeout(hideTimeoutRef.current);
+  const closeAccountMenu = React.useCallback(() => {
+    setAccountContextMenuIsVisible((visible) => {
+      if (visible) {
+        setMenuResetCount((c) => c + 1);
       }
-    },
-    [],
-  );
+      return false;
+    });
+    setMenuPosition(null);
+  }, []);
 
-  const showAccountMenu = () => {
-    // Cancel any pending hide to allow diagonal mouse movement to menu
-    if (hideTimeoutRef.current) {
-      clearTimeout(hideTimeoutRef.current);
-      hideTimeoutRef.current = null;
+  const openAccountMenu = () => {
+    const rect = containerRef.current?.getBoundingClientRect();
+    if (rect) {
+      // Anchor the menu's top to the avatar's top, just to the right of the
+      // sidebar so it floats over the main content area instead of being
+      // clipped by the sidebar's stacking context.
+      const top = rect.top - 8;
+      const left = rect.right + 8;
+      setMenuPosition({ top, left });
     }
     setAccountContextMenuIsVisible(true);
   };
 
-  const hideAccountMenu = () => {
-    // Delay hiding to allow diagonal mouse movement to menu
-    hideTimeoutRef.current = window.setTimeout(() => {
-      setAccountContextMenuIsVisible(false);
-      setMenuResetCount((c) => c + 1);
-    }, 500);
+  const toggleAccountMenu = () => {
+    if (accountContextMenuIsVisible) {
+      closeAccountMenu();
+    } else {
+      openAccountMenu();
+    }
   };
 
-  const closeAccountMenu = () => {
-    if (hideTimeoutRef.current) {
-      clearTimeout(hideTimeoutRef.current);
-      hideTimeoutRef.current = null;
+  React.useEffect(() => {
+    if (!accountContextMenuIsVisible) {
+      return undefined;
     }
-    if (accountContextMenuIsVisible) {
-      setAccountContextMenuIsVisible(false);
-      setMenuResetCount((c) => c + 1);
-    }
-  };
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        closeAccountMenu();
+      }
+    };
+    const handleScroll = () => {
+      // Keep the menu anchored to the avatar on scroll.
+      const rect = containerRef.current?.getBoundingClientRect();
+      if (rect) {
+        setMenuPosition({ top: rect.top - 8, left: rect.right + 8 });
+      }
+    };
+    document.addEventListener("keydown", handleEscape);
+    window.addEventListener("scroll", handleScroll, true);
+    window.addEventListener("resize", handleScroll);
+    return () => {
+      document.removeEventListener("keydown", handleEscape);
+      window.removeEventListener("scroll", handleScroll, true);
+      window.removeEventListener("resize", handleScroll);
+    };
+  }, [accountContextMenuIsVisible, closeAccountMenu]);
 
   const openInviteMemberModal = () => {
     setInviteMemberModalIsOpen(true);
   };
 
+  const portalTarget =
+    typeof document !== "undefined"
+      ? document.getElementById("portal-root") || document.body
+      : null;
+
   return (
     <>
       <div
+        ref={containerRef}
         data-testid="user-actions"
-        className="relative cursor-pointer group"
-        onMouseEnter={showAccountMenu}
-        onMouseLeave={hideAccountMenu}
+        className="relative cursor-pointer"
+        onClick={toggleAccountMenu}
+        onKeyDown={(event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            toggleAccountMenu();
+          }
+        }}
+        role="button"
+        tabIndex={0}
+        aria-haspopup="menu"
+        aria-expanded={accountContextMenuIsVisible}
+        aria-label="Open account menu"
       >
         <UserAvatar avatarUrl={user?.avatar_url} isLoading={isLoading} />
-
-        <div
-          className={cn(
-            "opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto",
-            accountContextMenuIsVisible && "opacity-100 pointer-events-auto",
-          )}
-        >
-          <UserContextMenu
-            key={menuResetCount}
-            type={me?.role ?? "member"}
-            onClose={closeAccountMenu}
-            onOpenInviteModal={openInviteMemberModal}
-          />
-        </div>
       </div>
+
+      {accountContextMenuIsVisible &&
+        portalTarget &&
+        menuPosition &&
+        ReactDOM.createPortal(
+          <div
+            style={{
+              position: "fixed",
+              top: menuPosition.top,
+              left: menuPosition.left,
+              zIndex: 9999,
+            }}
+          >
+            <UserContextMenu
+              key={menuResetCount}
+              type={me?.role ?? "member"}
+              onClose={closeAccountMenu}
+              onOpenInviteModal={openInviteMemberModal}
+              outsideClickIgnoreRef={containerRef}
+            />
+          </div>,
+          portalTarget,
+        )}
 
       {inviteMemberModalIsOpen &&
         ReactDOM.createPortal(

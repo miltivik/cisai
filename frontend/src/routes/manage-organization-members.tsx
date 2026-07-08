@@ -147,7 +147,7 @@ function ManageOrganizationMembers() {
       </div>
 
       {/* Email Search Input */}
-      <div className="rounded-sm w-80 h-10 p-2 bg-tertiary border border-[#717888] flex items-center gap-2 mb-4">
+      <div className="rounded-sm w-80 h-10 p-2 bg-tertiary border border-input-border flex items-center gap-2 mb-4">
         <Search size={16} className="text-tertiary-alt" />
         <input
           data-testid="email-filter-input"

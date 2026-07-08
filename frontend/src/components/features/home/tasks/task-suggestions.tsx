@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router";
 import { TaskGroup } from "./task-group";
 import { useSuggestedTasks } from "#/hooks/query/use-suggested-tasks";
 import { TaskSuggestionsSkeleton } from "./task-suggestions-skeleton";
@@ -10,6 +9,7 @@ import { GitRepository } from "#/types/git";
 import { useConfig } from "#/hooks/query/use-config";
 import { useUserProviders } from "#/hooks/use-user-providers";
 import { Typography } from "#/ui/typography";
+import { RouterAnimatedLink } from "#/components/ui/animated-link";
 
 interface TaskSuggestionsProps {
   filterFor?: GitRepository | null;
@@ -62,7 +62,7 @@ export function TaskSuggestions({ filterFor }: TaskSuggestionsProps) {
           !hasSuggestedTasks && "mb-[14px]",
         )}
       >
-        <h3 className="text-xs leading-4 text-white font-semibold py-[14px] pl-[14px]">
+        <h3 className="text-xs leading-4 text-foreground font-semibold py-[14px] pl-[14px]">
           {t(I18nKey.TASKS$SUGGESTED_TASKS)}
         </h3>
       </div>
@@ -77,25 +77,25 @@ export function TaskSuggestions({ filterFor }: TaskSuggestionsProps) {
           !isLoading &&
           (hasNoProviders ? (
             <div className="px-[14px] flex flex-col gap-3 pb-6 sm:pb-8">
-              <Typography.Text className="text-xs leading-4 text-white font-medium">
+              <Typography.Text className="text-xs leading-4 text-foreground font-medium">
                 {t(I18nKey.TASKS$NO_GIT_PROVIDERS_TITLE)}
               </Typography.Text>
 
-              <Typography.Text className="text-xs leading-4 text-[#C9C9C9] font-normal">
+              <Typography.Text className="text-xs leading-4 text-muted-foreground font-normal">
                 {t(I18nKey.TASKS$NO_GIT_PROVIDERS_DESCRIPTION)}
               </Typography.Text>
 
-              <Link
+              <RouterAnimatedLink
                 to="/settings/integrations"
-                className="w-fit hover:underline"
+                variant="right"
+                showArrow
+                className="text-xs leading-4 text-foreground font-normal"
               >
-                <Typography.Text className="text-xs leading-4 text-[#FAFAFA] font-normal">
-                  {t(I18nKey.TASKS$NO_GIT_PROVIDERS_CTA)}
-                </Typography.Text>
-              </Link>
+                {t(I18nKey.TASKS$NO_GIT_PROVIDERS_CTA)}
+              </RouterAnimatedLink>
             </div>
           ) : (
-            <Typography.Text className="text-xs leading-4 text-white font-medium px-[14px]">
+            <Typography.Text className="text-xs leading-4 text-foreground font-medium px-[14px]">
               {t(I18nKey.TASKS$NO_TASKS_AVAILABLE)}
             </Typography.Text>
           ))}
@@ -124,7 +124,7 @@ export function TaskSuggestions({ filterFor }: TaskSuggestionsProps) {
           <button
             type="button"
             onClick={handleToggle}
-            className="text-xs leading-4 text-[#FAFAFA] font-normal cursor-pointer hover:underline"
+            className="text-xs leading-4 text-foreground font-normal cursor-pointer hover:underline"
           >
             {isExpanded
               ? t(I18nKey.COMMON$VIEW_LESS)

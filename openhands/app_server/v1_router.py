@@ -19,6 +19,7 @@ from openhands.app_server.settings.settings_router import (
 )
 from openhands.app_server.user import skills_router, user_router
 from openhands.app_server.web_client import web_client_router
+from openhands.cisai import routes as cisai_routes
 
 # Include routers
 router = APIRouter(prefix='/api/v1')
@@ -35,3 +36,4 @@ router.include_router(webhook_router.router)
 router.include_router(web_client_router.router)
 router.include_router(git_router)
 router.include_router(config_router)
+router.include_router(cisai_routes.router)

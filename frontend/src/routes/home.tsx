@@ -7,6 +7,7 @@ import { GitRepository } from "#/types/git";
 import { NewConversation } from "#/components/features/home/new-conversation/new-conversation";
 import { RecentConversations } from "#/components/features/home/recent-conversations/recent-conversations";
 import { HomepageCTA } from "#/components/features/home/homepage-cta";
+import { AnimatedThemeToggler } from "#/components/ui/animated-theme-toggler";
 import { isCTADismissed } from "#/utils/local-storage";
 import { useAppMode } from "#/hooks/use-app-mode";
 
@@ -25,8 +26,11 @@ function HomeScreen() {
   return (
     <div
       data-testid="home-screen"
-      className="px-0 pt-4 bg-transparent h-full flex flex-col pt-[35px] overflow-y-auto rounded-xl lg:px-[42px] lg:pt-[42px] custom-scrollbar-always"
+      className="relative px-0 pt-4 bg-transparent h-full flex flex-col pt-[35px] overflow-y-auto rounded-xl lg:px-[42px] lg:pt-[42px] custom-scrollbar-always"
     >
+      <div className="absolute top-3 right-3 z-20 lg:top-5 lg:right-6">
+        <AnimatedThemeToggler />
+      </div>
       <HomeHeader />
 
       <div className="pt-[25px] flex justify-center">

@@ -16,6 +16,7 @@ import { displayErrorToast } from "#/utils/custom-toast-handlers";
 import { I18nKey } from "#/i18n/declaration";
 import { cn } from "#/utils/utils";
 import { ENABLE_AUTOMATIONS } from "#/utils/feature-flags";
+import { AnimatedThemeToggler } from "#/components/ui/animated-theme-toggler";
 
 export function Sidebar() {
   const { t } = useTranslation();
@@ -68,7 +69,7 @@ export function Sidebar() {
       <aside
         aria-label={t(I18nKey.SIDEBAR$NAVIGATION_LABEL)}
         className={cn(
-          "h-[54px] p-3 md:p-0 md:h-[40px] md:h-auto flex flex-row md:flex-col gap-1 bg-base md:w-[75px] md:min-w-[75px] sm:pt-0 sm:px-2 md:pt-[14px] md:px-0",
+          "relative z-10 h-[54px] p-3 md:p-0 md:h-[40px] md:h-auto flex flex-row md:flex-col gap-1 bg-transparent md:w-[75px] md:min-w-[75px] sm:pt-0 sm:px-2 md:pt-[14px] md:px-0",
           pathname === "/" && "md:pt-6.5 md:pb-3",
         )}
       >
@@ -94,6 +95,9 @@ export function Sidebar() {
                 disabled={settings?.email_verified === false}
               />
             )}
+            <div className="flex items-center justify-center">
+              <AnimatedThemeToggler />
+            </div>
           </div>
 
           <div className="flex flex-row md:flex-col md:items-center gap-[26px]">

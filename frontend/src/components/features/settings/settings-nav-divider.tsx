@@ -5,5 +5,5 @@ type SettingsNavDividerProps = {
 };
 
 export function SettingsNavDivider({ className }: SettingsNavDividerProps) {
-  return <div className={cn("border-t border-[#242424] w-full", className)} />;
+  return <div className={cn("border-t border-border w-full", className)} />;
 }

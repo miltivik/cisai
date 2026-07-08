@@ -28,12 +28,17 @@ interface UserContextMenuProps {
   type: OrganizationUserRole;
   onClose: () => void;
   onOpenInviteModal: () => void;
+  // Optional ref to an element whose clicks should be ignored by the menu's
+  // outside-click handler. Used so clicking the avatar that toggles this
+  // menu does not also dismiss it.
+  outsideClickIgnoreRef?: React.RefObject<HTMLElement | null>;
 }
 
 export function UserContextMenu({
   type,
   onClose,
   onOpenInviteModal,
+  outsideClickIgnoreRef,
 }: UserContextMenuProps) {
   const { t } = useTranslation();
   const { mutate: logout } = useLogout();
@@ -72,7 +77,11 @@ export function UserContextMenu({
   };
 
   return (
-    <ContextMenuContainer testId="user-context-menu" onClose={onClose}>
+    <ContextMenuContainer
+      testId="user-context-menu"
+      onClose={onClose}
+      outsideClickIgnoreRef={outsideClickIgnoreRef}
+    >
       <div className="flex flex-col gap-3 w-[248px]">
         <h3 className="text-lg font-semibold text-white">
           {t(I18nKey.ORG$ACCOUNT)}

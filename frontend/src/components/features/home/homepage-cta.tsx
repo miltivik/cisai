@@ -27,15 +27,15 @@ export function HomepageCTA({ setShouldShowCTA }: HomepageCTAProps) {
   };
 
   return (
-    <Card theme="dark" className={cn("w-[320px] cta-card-gradient")}>
+    <Card className={cn("w-[320px] cta-card-gradient")}>
       <button
         type="button"
         onClick={handleClose}
         className={cn(
           "absolute top-3 right-3 size-7 rounded-full",
-          "border border-[#242424] bg-[#0A0A0A]",
+          "border border-border bg-card",
           "flex items-center justify-center",
-          "text-white/60 hover:text-white cursor-pointer",
+          "text-muted-foreground hover:text-foreground cursor-pointer",
           "shadow-[0px_1px_2px_-1px_#0000001A,0px_1px_3px_0px_#0000001A]",
         )}
         aria-label="Close"
@@ -45,11 +45,11 @@ export function HomepageCTA({ setShouldShowCTA }: HomepageCTAProps) {
 
       <div className="p-6 flex flex-col gap-4">
         <div className="flex flex-col gap-2">
-          <CardTitle className="font-inter font-semibold text-xl leading-7 tracking-normal text-[#FAFAFA]">
+          <CardTitle className="font-inter font-semibold text-xl leading-7 tracking-normal text-foreground">
             {t(I18nKey.CTA$ENTERPRISE_TITLE)}
           </CardTitle>
 
-          <Typography.Text className="font-inter font-normal text-sm leading-5 tracking-normal text-[#8C8C8C]">
+          <Typography.Text className="font-inter font-normal text-sm leading-5 tracking-normal text-muted-foreground">
             {t(I18nKey.CTA$ENTERPRISE_DESCRIPTION)}
           </Typography.Text>
         </div>
@@ -63,8 +63,8 @@ export function HomepageCTA({ setShouldShowCTA }: HomepageCTAProps) {
           className={cn(
             "inline-flex items-center justify-center",
             "w-fit h-10 px-4 rounded",
-            "bg-[#050505] border border-[#242424]",
-            "text-white hover:bg-white hover:text-black",
+            "bg-background border border-border",
+            "text-foreground hover:bg-accent hover:text-accent-foreground",
             "font-semibold text-sm",
           )}
         >

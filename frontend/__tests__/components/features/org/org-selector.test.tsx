@@ -36,10 +36,10 @@ vi.mock("react-i18next", async () => {
     useTranslation: () => ({
       t: (key: string, params?: Record<string, string>) => {
         const translations: Record<string, string> = {
-          "ORG$SELECT_ORGANIZATION_PLACEHOLDER": "Please select an organization",
-          "ORG$PERSONAL_WORKSPACE": "Personal Workspace",
-          "ORG$SWITCHED_TO_ORGANIZATION": `You have switched to organization: ${params?.name ?? ""}`,
-          "ORG$SWITCHED_TO_PERSONAL_WORKSPACE":
+          ORG$SELECT_ORGANIZATION_PLACEHOLDER: "Please select an organization",
+          ORG$PERSONAL_WORKSPACE: "Personal Workspace",
+          ORG$SWITCHED_TO_ORGANIZATION: `You have switched to organization: ${params?.name ?? ""}`,
+          ORG$SWITCHED_TO_PERSONAL_WORKSPACE:
             "You have switched to your personal workspace.",
         };
         return translations[key] || key;
@@ -60,10 +60,26 @@ const renderOrgSelector = () =>
     ),
   });
 
+// NativeActionDropdown renders the selected name inside the trigger button.
+const getSelectedTrigger = () => screen.getByTestId("dropdown-trigger");
+// Click a menuitemradio by accessible name within the open menu role.
+// Must be invoked with the same `user` instance used to open the trigger,
+// otherwise pointer-state (hover, focus, etc.) is lost between events.
+const clickMenuItem = async (
+  user: ReturnType<typeof userEvent.setup>,
+  name: string,
+) => {
+  const menu = await screen.findByRole("menu");
+  const option = within(menu).getByRole("menuitemradio", { name });
+  await user.click(option);
+  return menu;
+};
+
 describe("OrgSelector", () => {
   beforeEach(() => {
     useSelectedOrganizationStore.setState({ organizationId: null });
   });
+
   it("should not render when user only has a personal workspace", async () => {
     vi.spyOn(organizationService, "getOrganizations").mockResolvedValue({
       items: [MOCK_PERSONAL_ORG],
@@ -88,19 +104,7 @@ describe("OrgSelector", () => {
     await waitFor(() => {
       expect(container).not.toBeEmptyDOMElement();
     });
-    expect(screen.getByRole("combobox")).toBeInTheDocument();
-  });
-
-  it("should show a loading indicator when fetching organizations", () => {
-    vi.spyOn(organizationService, "getOrganizations").mockImplementation(
-      () => new Promise(() => {}), // never resolves
-    );
-
-    renderOrgSelector();
-
-    // The dropdown trigger should be disabled while loading
-    const trigger = screen.getByTestId("dropdown-trigger");
-    expect(trigger).toBeDisabled();
+    expect(screen.getByTestId("org-selector")).toBeInTheDocument();
   });
 
   it("should select the first organization after orgs are loaded", async () => {
@@ -111,10 +115,8 @@ describe("OrgSelector", () => {
 
     renderOrgSelector();
 
-    // The combobox input should show the first org name
     await waitFor(() => {
-      const input = screen.getByRole("combobox");
-      expect(input).toHaveValue("Personal Workspace");
+      expect(getSelectedTrigger()).toHaveTextContent("Personal Workspace");
     });
   });
 
@@ -131,20 +133,14 @@ describe("OrgSelector", () => {
 
     renderOrgSelector();
 
-    // Wait for the selector to be populated with the first organization
     await waitFor(() => {
-      const input = screen.getByRole("combobox");
-      expect(input).toHaveValue("Personal Workspace");
+      expect(getSelectedTrigger()).toHaveTextContent("Personal Workspace");
     });
 
-    // Click the trigger to open dropdown
-    const trigger = screen.getByTestId("dropdown-trigger");
-    await user.click(trigger);
+    await user.click(getSelectedTrigger());
 
-    // Verify all 3 options are visible
-    const listbox = await screen.findByRole("listbox");
-    const options = within(listbox).getAllByRole("option");
-
+    const menu = await screen.findByRole("menu");
+    const options = within(menu).getAllByRole("menuitemradio");
     expect(options).toHaveLength(3);
     expect(options[0]).toHaveTextContent("Personal Workspace");
     expect(options[1]).toHaveTextContent("Acme Corp");
@@ -152,7 +148,6 @@ describe("OrgSelector", () => {
   });
 
   it("should call switchOrganization API when selecting a different organization", async () => {
-    // Arrange
     const user = userEvent.setup();
     vi.spyOn(organizationService, "getOrganizations").mockResolvedValue({
       items: [MOCK_PERSONAL_ORG, MOCK_TEAM_ORG_ACME],
@@ -165,52 +160,44 @@ describe("OrgSelector", () => {
     renderOrgSelector();
 
     await waitFor(() => {
-      expect(screen.getByRole("combobox")).toHaveValue("Personal Workspace");
+      expect(getSelectedTrigger()).toHaveTextContent("Personal Workspace");
     });
 
-    // Act
-    const trigger = screen.getByTestId("dropdown-trigger");
-    await user.click(trigger);
-    const listbox = await screen.findByRole("listbox");
-    const acmeOption = within(listbox).getByText("Acme Corp");
-    await user.click(acmeOption);
+    await user.click(getSelectedTrigger());
+    await clickMenuItem(user, "Acme Corp");
 
-    // Assert
-    expect(switchOrgSpy).toHaveBeenCalledWith({ orgId: MOCK_TEAM_ORG_ACME.id });
+    await waitFor(() => {
+      expect(switchOrgSpy).toHaveBeenCalledWith({
+        orgId: MOCK_TEAM_ORG_ACME.id,
+      });
+    });
   });
 
-  it("should show loading state while switching organizations", async () => {
-    // Arrange
+  it("should keep the trigger mounted while switching organizations", async () => {
     const user = userEvent.setup();
     vi.spyOn(organizationService, "getOrganizations").mockResolvedValue({
       items: [MOCK_PERSONAL_ORG, MOCK_TEAM_ORG_ACME],
       currentOrgId: MOCK_PERSONAL_ORG.id,
     });
     vi.spyOn(organizationService, "switchOrganization").mockImplementation(
-      () => new Promise(() => {}), // never resolves to keep loading state
+      () => new Promise(() => {}), // never resolves
     );
 
     renderOrgSelector();
 
     await waitFor(() => {
-      expect(screen.getByRole("combobox")).toHaveValue("Personal Workspace");
+      expect(getSelectedTrigger()).toHaveTextContent("Personal Workspace");
     });
 
-    // Act
-    const trigger = screen.getByTestId("dropdown-trigger");
-    await user.click(trigger);
-    const listbox = await screen.findByRole("listbox");
-    const acmeOption = within(listbox).getByText("Acme Corp");
-    await user.click(acmeOption);
+    await user.click(getSelectedTrigger());
+    await clickMenuItem(user, "Acme Corp");
 
-    // Assert
     await waitFor(() => {
-      expect(screen.getByTestId("dropdown-trigger")).toBeDisabled();
+      expect(getSelectedTrigger()).toBeInTheDocument();
     });
   });
 
   it("should display toast with organization name when switching to a team organization", async () => {
-    // Arrange
     const user = userEvent.setup();
     vi.spyOn(organizationService, "getOrganizations").mockResolvedValue({
       items: [MOCK_PERSONAL_ORG, MOCK_TEAM_ORG_ACME],
@@ -227,17 +214,12 @@ describe("OrgSelector", () => {
     renderOrgSelector();
 
     await waitFor(() => {
-      expect(screen.getByRole("combobox")).toHaveValue("Personal Workspace");
+      expect(getSelectedTrigger()).toHaveTextContent("Personal Workspace");
     });
 
-    // Act
-    const trigger = screen.getByTestId("dropdown-trigger");
-    await user.click(trigger);
-    const listbox = await screen.findByRole("listbox");
-    const acmeOption = within(listbox).getByText("Acme Corp");
-    await user.click(acmeOption);
+    await user.click(getSelectedTrigger());
+    await clickMenuItem(user, "Acme Corp");
 
-    // Assert
     await waitFor(() => {
       expect(displaySuccessToastSpy).toHaveBeenCalledWith(
         "You have switched to organization: Acme Corp",
@@ -246,9 +228,7 @@ describe("OrgSelector", () => {
   });
 
   it("should display toast for personal workspace when switching to personal workspace", async () => {
-    // Arrange
     const user = userEvent.setup();
-    // Pre-set the store to have team org selected
     useSelectedOrganizationStore.setState({
       organizationId: MOCK_TEAM_ORG_ACME.id,
     });
@@ -267,17 +247,12 @@ describe("OrgSelector", () => {
     renderOrgSelector();
 
     await waitFor(() => {
-      expect(screen.getByRole("combobox")).toHaveValue("Acme Corp");
+      expect(getSelectedTrigger()).toHaveTextContent("Acme Corp");
     });
 
-    // Act
-    const trigger = screen.getByTestId("dropdown-trigger");
-    await user.click(trigger);
-    const listbox = await screen.findByRole("listbox");
-    const personalOption = within(listbox).getByText("Personal Workspace");
-    await user.click(personalOption);
+    await user.click(getSelectedTrigger());
+    await clickMenuItem(user, "Personal Workspace");
 
-    // Assert
     await waitFor(() => {
       expect(displaySuccessToastSpy).toHaveBeenCalledWith(
         "You have switched to your personal workspace.",

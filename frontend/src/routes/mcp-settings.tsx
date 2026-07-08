@@ -203,7 +203,7 @@ function MCPSettingsScreen() {
           <Typography.H2 className="mb-2">
             {t(I18nKey.SETTINGS$MCP_TITLE)}
           </Typography.H2>
-          <Typography.Paragraph className="text-sm text-[#A3A3A3]">
+          <Typography.Paragraph className="text-sm text-muted-foreground">
             {t(I18nKey.SETTINGS$MCP_DESCRIPTION)}
           </Typography.Paragraph>
         </div>
@@ -231,7 +231,7 @@ function MCPSettingsScreen() {
             <Typography.H3>
               {t(I18nKey.SETTINGS$MCP_SEARCH_TITLE)}
             </Typography.H3>
-            <Typography.Paragraph className="text-sm text-[#A3A3A3]">
+            <Typography.Paragraph className="text-sm text-muted-foreground">
               {t(I18nKey.SETTINGS$MCP_SEARCH_DESCRIPTION)}
             </Typography.Paragraph>
           </div>

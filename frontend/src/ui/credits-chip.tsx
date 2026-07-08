@@ -7,7 +7,7 @@ interface CreditsChipProps {
 
 /**
  * Chip component for displaying credits amount
- * Uses yellow background with black text for visibility
+ * Uses brand tokens for visibility in both themes.
  */
 export function CreditsChip({
   children,
@@ -20,7 +20,7 @@ export function CreditsChip({
       data-openhands-chip
       style={{ minWidth: "100px" }}
       className={cn(
-        "bg-[#FFE165] px-4 rounded-[100px] text-black text-lg text-center font-semibold",
+        "bg-primary px-4 rounded-[100px] text-primary-foreground text-lg text-center font-semibold",
         className,
       )}
     >

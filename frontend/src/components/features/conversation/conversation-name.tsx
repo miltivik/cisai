@@ -157,11 +157,11 @@ export function ConversationName() {
             onKeyUp={handleKeyUp}
             type="text"
             defaultValue={conversation.title || ""}
-            className="text-white leading-5 bg-transparent border-none outline-none text-base font-normal w-fit max-w-fit field-sizing-content"
+            className="text-foreground leading-5 bg-transparent border-none outline-none text-base font-normal w-fit max-w-fit field-sizing-content"
           />
         ) : (
           <div
-            className="text-white leading-5 w-fit max-w-fit truncate"
+            className="text-foreground leading-5 w-fit max-w-fit truncate"
             data-testid="conversation-name-title"
             onDoubleClick={handleDoubleClick}
             title={conversation.title || ""}
@@ -172,12 +172,12 @@ export function ConversationName() {
 
         {titleMode !== "edit" && agentLabel && (
           <span
-            className="text-xs text-[#A3A3A3] flex items-center gap-1 whitespace-nowrap"
+            className="text-xs text-muted-foreground flex items-center gap-1 whitespace-nowrap"
             title={conversation.llm_model ?? agentLabel}
             data-testid="conversation-name-llm-model"
           >
             <CircuitIcon width={12} height={12} className="shrink-0" />
-            <Typography.Text className="text-xs text-[#A3A3A3]">
+            <Typography.Text className="text-xs text-muted-foreground">
               {agentLabel}
             </Typography.Text>
           </span>

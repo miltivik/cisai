@@ -1,7 +1,7 @@
 import { heroui } from "@heroui/react";
 
 export default heroui({
-  defaultTheme: "dark",
+  defaultTheme: "light",
   layout: {
     radius: {
       small: "5px",
@@ -9,9 +9,14 @@ export default heroui({
     },
   },
   themes: {
+    light: {
+      colors: {
+        primary: "#7a0d0d",
+      },
+    },
     dark: {
       colors: {
-        primary: "#4465DB",
+        primary: "#550000",
       },
     },
   },

@@ -14,11 +14,10 @@ export function UserAvatar({ avatarUrl, isLoading }: UserAvatarProps) {
   const { t } = useTranslation();
 
   return (
-    <button
-      type="button"
+    <div
       data-testid="user-avatar"
       className={cn(
-        "w-8 h-8 rounded-full flex items-center justify-center cursor-pointer",
+        "w-8 h-8 rounded-full flex items-center justify-center",
         isLoading && "bg-transparent",
       )}
     >
@@ -28,10 +27,10 @@ export function UserAvatar({ avatarUrl, isLoading }: UserAvatarProps) {
           aria-label={t(I18nKey.USER$AVATAR_PLACEHOLDER)}
           width={28}
           height={28}
-          className="text-[#9099AC]"
+          className="text-muted-foreground"
         />
       )}
       {isLoading && <LoadingSpinner size="small" />}
-    </button>
+    </div>
   );
 }

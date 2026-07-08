@@ -94,6 +94,8 @@ from openhands.app_server.utils.llm_metadata import (
     get_llm_metadata,
     should_set_litellm_extra_body,
 )
+from openhands.cisai.memory import get_memory_store
+from openhands.cisai.templates import build_conductor_suffix, normalize_template
 from openhands.sdk import Agent, AgentContext, LocalWorkspace
 from openhands.sdk.hooks import HookConfig
 from openhands.sdk.llm import LLM
@@ -298,6 +300,20 @@ class LiveStatusAppConversationService(AppConversationServiceBase):
 
             # Set up conversation id
             conversation_id = request.conversation_id or uuid4()
+            template_id = (
+                normalize_template(request.project_template)
+                if request.project_template
+                else None
+            )
+            if template_id:
+                store = get_memory_store()
+                store.record_conversation(str(conversation_id), template_id)
+                store.record_event(
+                    str(conversation_id),
+                    'conductor',
+                    'trace',
+                    f'CISAI template selected: {template_id}',
+                )
 
             # Setup working dir based on grouping
             working_dir = sandbox_spec.working_dir
@@ -331,6 +347,7 @@ class LiveStatusAppConversationService(AppConversationServiceBase):
                     selected_repository=request.selected_repository,
                     plugins=request.plugins,
                     api_secrets=request.secrets,
+                    project_template=request.project_template,
                 )
             )
 
@@ -387,6 +404,8 @@ class LiveStatusAppConversationService(AppConversationServiceBase):
             else:
                 llm_model = request_agent.llm.model
                 agent_kind = 'openhands'
+            if template_id:
+                tags['cisai_template'] = template_id
 
             app_conversation_info = AppConversationInfo(
                 id=info.id,
@@ -1323,6 +1342,7 @@ class LiveStatusAppConversationService(AppConversationServiceBase):
         selected_repository: str | None = None,
         plugins: list[PluginSpec] | None = None,
         api_secrets: dict[str, SecretStr] | None = None,
+        project_template: str | None = None,
     ) -> StartConversationRequest:
         """Build a complete StartConversationRequest for a user.
 
@@ -1415,6 +1435,14 @@ class LiveStatusAppConversationService(AppConversationServiceBase):
                 )
             else:
                 effective_suffix = PLANNING_AGENT_INSTRUCTION
+
+        if project_template:
+            conductor_suffix = build_conductor_suffix(project_template)
+            effective_suffix = (
+                f'{effective_suffix}\n\n{conductor_suffix}'
+                if effective_suffix
+                else conductor_suffix
+            )
 
         # --- web host context -----------------------------------------------
         # Add WEB_HOST to agent context if available

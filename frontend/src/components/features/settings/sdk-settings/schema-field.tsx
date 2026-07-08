@@ -1,5 +1,6 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
+import { Textarea } from "@heroui/react";
 import { OptionalTag } from "#/components/features/settings/optional-tag";
 import { SettingsDropdownInput } from "#/components/features/settings/settings-dropdown-input";
 import { SettingsInput } from "#/components/features/settings/settings-input";
@@ -159,18 +160,21 @@ export function SchemaField({
           <span className="text-sm">{label}</span>
           {!field.required ? <OptionalTag /> : null}
         </div>
-        <textarea
+        <Textarea
           data-testid={`sdk-settings-${field.key}`}
           name={field.key}
           value={String(value ?? "")}
-          required={field.required}
-          disabled={isDisabled}
-          onChange={(event) => onChange(event.target.value)}
-          className={cn(
-            "bg-tertiary border border-[#717888] min-h-32 w-full rounded-sm p-2 font-mono text-sm",
-            "placeholder:italic placeholder:text-tertiary-alt",
-            "disabled:bg-[#2D2F36] disabled:border-[#2D2F36] disabled:cursor-not-allowed",
-          )}
+          isRequired={field.required}
+          isDisabled={isDisabled}
+          minRows={4}
+          onValueChange={(next) => onChange(next)}
+          classNames={{
+            input: cn(
+              "bg-tertiary! border border-[#717888]! min-h-32! w-full! rounded-sm! p-2! font-mono! text-sm!",
+              "placeholder:italic! placeholder:text-tertiary-alt!",
+              "disabled:bg-[#2D2F36]! disabled:border-[#2D2F36]! disabled:cursor-not-allowed!",
+            ),
+          }}
         />
         <FieldHelp field={field} />
       </label>

@@ -1,5 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Outfit:wght@100..900&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Outfit:wght@100..900&display=swap");
 
 :root {
   --bg-dark: #0c0e10;
@@ -12,8 +12,22 @@
   --bg-editor-sidebar: #24272e;
   --bg-editor-active: #31343d;
   --border-editor-sidebar: #3c3c4a;
-  background-color: var(--base) !important;
+  background-color: var(--color-base) !important;
   --bg-neutral-muted: #afb8c133;
+}
+
+:root:not(.dark) {
+  --bg-dark: #ffffff;
+  --bg-light: #f4f4f5;
+  --bg-input: #ffffff;
+  --bg-workspace: #f9fafb;
+  --border: #d4d4d8;
+  --text-editor-base: #52525b;
+  --text-editor-active: #18181b;
+  --bg-editor-sidebar: #f4f4f5;
+  --bg-editor-active: #e4e4e7;
+  --border-editor-sidebar: #d4d4d8;
+  --bg-neutral-muted: #71717a33;
 }
 
 body {
@@ -36,10 +50,10 @@ code {
   margin: 0;
   font-size: 85%;
   white-space: break-spaces;
-  background-color: #2a3038;
+  background-color: var(--color-card);
   border-radius: 4px;
-  color: #e6edf3;
-  border: 1px solid #30363d;
+  color: var(--color-foreground);
+  border: 1px solid var(--color-border);
   letter-spacing: -0.2px;
 }
 

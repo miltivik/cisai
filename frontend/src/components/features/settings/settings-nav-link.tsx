@@ -35,11 +35,11 @@ export function SettingsNavLink({
           data-testid={`settings-nav-disabled-${to}`}
           className="group flex items-center gap-3 p-1 sm:px-3.5 sm:py-2 rounded opacity-40 cursor-not-allowed"
         >
-          <Typography.Text className="flex h-5 w-5 shrink-0 items-center justify-center text-[#8C8C8C]">
+          <Typography.Text className="flex h-5 w-5 shrink-0 items-center justify-center text-muted-foreground">
             {icon}
           </Typography.Text>
           <div className="min-w-0 flex-1 overflow-hidden">
-            <Typography.Text className="block truncate whitespace-nowrap text-[#8C8C8C]">
+            <Typography.Text className="block truncate whitespace-nowrap text-muted-foreground">
               {t(text as I18nKey)}
             </Typography.Text>
           </div>
@@ -56,19 +56,19 @@ export function SettingsNavLink({
       className={({ isActive }) =>
         cn(
           "group flex items-center gap-3 p-1 sm:px-3.5 sm:py-2 rounded transition-all duration-200",
-          isActive ? "bg-[#1f1f1f99]" : "hover:bg-[#1f1f1f99]",
-          isActive ? "[&_*]:text-white" : "",
+          isActive ? "bg-foreground/10" : "hover:bg-foreground/10",
+          isActive ? "[&_*]:text-foreground" : "",
         )
       }
     >
-      <Typography.Text className="flex h-5 w-5 shrink-0 items-center justify-center text-[#8C8C8C] group-hover:text-white transition-colors duration-200">
+      <Typography.Text className="flex h-5 w-5 shrink-0 items-center justify-center text-muted-foreground group-hover:text-foreground transition-colors duration-200">
         {icon}
       </Typography.Text>
       <div className="min-w-0 flex-1 overflow-hidden">
         <Typography.Text
           className={cn(
-            "block truncate whitespace-nowrap text-[#8C8C8C] transition-all duration-300",
-            "group-hover:translate-x-1 group-hover:text-white",
+            "block truncate whitespace-nowrap text-muted-foreground transition-all duration-300",
+            "group-hover:translate-x-1 group-hover:text-foreground",
           )}
         >
           {t(text as I18nKey)}

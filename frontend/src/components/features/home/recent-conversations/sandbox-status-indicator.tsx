@@ -51,7 +51,7 @@ export function SandboxStatusIndicator({
       content={statusLabel}
       placement="right"
       showArrow
-      tooltipClassName="bg-[#1a1a1a] text-white text-xs shadow-lg"
+      tooltipClassName="bg-popover text-popover-foreground text-xs shadow-lg"
     >
       <div
         className={cn("w-1.5 h-1.5 rounded-full", sandboxStatusBackgroundColor)}

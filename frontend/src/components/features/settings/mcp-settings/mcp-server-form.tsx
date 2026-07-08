@@ -1,5 +1,6 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
+import { Textarea } from "@heroui/react";
 import { I18nKey } from "#/i18n/declaration";
 import { SettingsInput } from "../settings-input";
 import { SettingsDropdownInput } from "../settings-dropdown-input";
@@ -362,47 +363,61 @@ export function MCPServerForm({
             placeholder="npx"
           />
 
-          <label className="flex flex-col gap-2.5 w-full max-w-[680px]">
+          <label
+            htmlFor="mcp-args-input"
+            className="flex flex-col gap-2.5 w-full max-w-[680px]"
+          >
             <div className="flex items-center gap-2">
               <span className="text-sm">
                 {t(I18nKey.SETTINGS$MCP_COMMAND_ARGUMENTS)}
               </span>
               <OptionalTag />
             </div>
-            <textarea
+            <Textarea
+              id="mcp-args-input"
               data-testid="args-input"
               name="args"
-              rows={3}
+              minRows={3}
+              disableAutosize
               defaultValue={server?.args?.join("\n") || ""}
               placeholder="arg1&#10;arg2&#10;arg3"
-              className={cn(
-                "bg-tertiary border border-[#717888] w-full rounded-sm p-2 placeholder:italic placeholder:text-tertiary-alt resize-none",
-                "disabled:bg-[#2D2F36] disabled:border-[#2D2F36] disabled:cursor-not-allowed",
-              )}
+              classNames={{
+                input: cn(
+                  "bg-tertiary! border border-[#717888]! w-full! rounded-sm! p-2! placeholder:italic! placeholder:text-tertiary-alt! resize-none!",
+                  "disabled:bg-[#2D2F36]! disabled:border-[#2D2F36]! disabled:cursor-not-allowed!",
+                ),
+              }}
             />
             <p className="text-xs text-tertiary-alt">
               {t(I18nKey.SETTINGS$MCP_COMMAND_ARGUMENTS_HELP)}
             </p>
           </label>
 
-          <label className="flex flex-col gap-2.5 w-full max-w-[680px]">
+          <label
+            htmlFor="mcp-env-input"
+            className="flex flex-col gap-2.5 w-full max-w-[680px]"
+          >
             <div className="flex items-center gap-2">
               <span className="text-sm">
                 {t(I18nKey.SETTINGS$MCP_ENVIRONMENT_VARIABLES)}
               </span>
               <OptionalTag />
             </div>
-            <textarea
+            <Textarea
+              id="mcp-env-input"
               data-testid="env-input"
               name="env"
-              rows={4}
+              minRows={4}
+              disableAutosize
               defaultValue={formatEnvironmentVariables(server?.env)}
               placeholder="KEY1=value1&#10;KEY2=value2"
-              className={cn(
-                "resize-none",
-                "bg-tertiary border border-[#717888] rounded-sm p-2 placeholder:italic placeholder:text-tertiary-alt",
-                "disabled:bg-[#2D2F36] disabled:border-[#2D2F36] disabled:cursor-not-allowed",
-              )}
+              classNames={{
+                input: cn(
+                  "resize-none!",
+                  "bg-tertiary! border border-[#717888]! rounded-sm! p-2! placeholder:italic! placeholder:text-tertiary-alt!",
+                  "disabled:bg-[#2D2F36]! disabled:border-[#2D2F36]! disabled:cursor-not-allowed!",
+                ),
+              }}
             />
           </label>
         </>

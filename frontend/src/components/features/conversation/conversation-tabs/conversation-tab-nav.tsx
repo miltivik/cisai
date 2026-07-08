@@ -28,12 +28,14 @@ export function ConversationTabNav({
       className={cn(
         "flex items-center gap-2 rounded-md cursor-pointer",
         "pl-1.5 pr-2 py-1 lg:py-1.5",
-        "text-[#9299AA] bg-[#0D0F11]",
-        isActive && "bg-[#25272D] text-white",
+        "text-muted-foreground bg-card border border-border",
+        isActive && "bg-accent text-foreground",
         isActive
-          ? "hover:text-white hover:bg-tertiary"
-          : "hover:text-white hover:bg-[#0D0F11]",
-        isActive ? "focus-within:text-white" : "focus-within:text-[#9299AA]",
+          ? "hover:text-foreground hover:bg-accent"
+          : "hover:text-foreground hover:bg-accent",
+        isActive
+          ? "focus-within:text-foreground"
+          : "focus-within:text-muted-foreground",
         className,
       )}
     >

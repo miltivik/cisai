@@ -133,6 +133,12 @@ export const SAAS_NAV_ITEMS: SettingsNavItem[] = [
     section: "other",
   },
   {
+    icon: <CircuitIcon width={22} height={22} />,
+    to: "/settings/cisai",
+    text: "CISAI$SETTINGS_NAV",
+    section: "other",
+  },
+  {
     icon: <LightbulbIcon width={22} height={22} />,
     to: "/settings/skills",
     text: "SETTINGS$NAV_SKILLS",
@@ -145,6 +151,11 @@ export const OSS_NAV_ITEMS: SettingsNavItem[] = [
     icon: <RobotIcon width={22} height={22} />,
     to: "/settings/agent",
     text: "SETTINGS$AGENT",
+  },
+  {
+    icon: <CircuitIcon width={22} height={22} />,
+    to: "/settings/cisai",
+    text: "CISAI$SETTINGS_NAV",
   },
   {
     icon: <CircuitIcon width={22} height={22} />,

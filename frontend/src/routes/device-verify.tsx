@@ -119,7 +119,7 @@ export default function DeviceVerify() {
               <button
                 type="button"
                 onClick={() => window.location.reload()}
-                className="px-4 py-2 bg-primary text-primary-foreground rounded-md hover:bg-primary/90"
+                className="px-4 py-2 bg-primary text-white rounded-md hover:bg-primary/90"
               >
                 {t(I18nKey.DEVICE$TRY_AGAIN)}
               </button>
@@ -155,7 +155,7 @@ export default function DeviceVerify() {
         >
           {/* Device Authorization Card */}
           <div
-            className={`flex-1 min-w-0 max-w-md w-full mx-auto p-6 bg-card rounded-2xl shadow-lg border border-[#242424] ${isEnterpriseCloud ? "lg:mx-0 lg:self-stretch" : ""}`}
+            className={`flex-1 min-w-0 max-w-md w-full mx-auto p-6 bg-card rounded-2xl shadow-lg border border-border ${isEnterpriseCloud ? "lg:mx-0 lg:self-stretch" : ""}`}
           >
             <H1 className="text-2xl mb-4 text-center">
               {t(I18nKey.DEVICE$AUTHORIZATION_REQUEST)}
@@ -236,7 +236,7 @@ export default function DeviceVerify() {
             </div>
             <button
               type="submit"
-              className="w-full px-4 py-2 bg-primary text-primary-foreground rounded-md hover:bg-primary/90"
+              className="w-full px-4 py-2 bg-primary text-white rounded-md hover:bg-primary/90"
             >
               {t(I18nKey.DEVICE$CONTINUE)}
             </button>

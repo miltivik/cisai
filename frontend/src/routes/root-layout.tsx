@@ -34,6 +34,7 @@ import { useAppTitle } from "#/hooks/use-app-title";
 import { useInvitation } from "#/hooks/use-invitation";
 import { InvitationAcceptModal } from "#/components/features/invitations/invitation-accept-modal";
 import { useSwitchOrganization } from "#/hooks/mutation/use-switch-organization";
+import { HalftoneTrail } from "#/components/ui/halftone-trail";
 
 export function ErrorBoundary() {
   const error = useRouteError();
@@ -255,14 +256,26 @@ export default function MainApp() {
     <div
       data-testid="root-layout"
       className={cn(
-        "h-screen lg:min-w-5xl flex flex-col md:flex-row bg-base overflow-hidden",
+        "relative h-screen lg:min-w-5xl flex flex-col md:flex-row bg-base overflow-hidden",
         pathname === "/" ? "p-0" : "p-0 md:p-3 md:pl-0",
       )}
     >
       <title>{appTitle}</title>
+      {pathname === "/" && (
+        <HalftoneTrail
+          cellSize={10}
+          color="var(--color-content)"
+          decay={0.965}
+          brushSize={0.045}
+          hoverBrushSize={0.012}
+          opacity={0.85}
+          hoverOpacity={0.15}
+          speedScale={38.0}
+        />
+      )}
       <Sidebar />
 
-      <div className="flex flex-col w-full min-w-0 h-[calc(100%-50px)] md:h-full gap-3">
+      <div className="relative z-10 flex flex-col w-full min-w-0 h-[calc(100%-50px)] md:h-full gap-3">
         {config.data &&
           (config.data.maintenance_start_time ||
             (config.data.faulty_models &&

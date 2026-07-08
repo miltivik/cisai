@@ -45,11 +45,11 @@ export function Tools() {
   return (
     <div className="relative">
       <div
-        className="flex items-center gap-1 cursor-pointer"
+        className="flex items-center gap-1 cursor-pointer text-foreground"
         onClick={handleClick}
       >
-        <ToolsIcon width={18} height={18} color="#959CB2" />
-        <span className="text-sm font-normal leading-5 text-white">
+        <ToolsIcon width={18} height={18} color="currentColor" />
+        <span className="text-sm font-normal leading-5">
           {t(I18nKey.MICROAGENTS_MODAL$TOOLS)}
         </span>
       </div>

@@ -84,7 +84,7 @@ export function SwitchProfileContextMenu({
               title={profile.model ?? undefined}
               className={cn(
                 "flex flex-col gap-0.5 p-2 rounded",
-                isActive ? "bg-[#5C5D62]" : "hover:bg-[#5C5D62]",
+                isActive ? "bg-accent" : "hover:bg-accent",
               )}
             >
               <div className="flex items-center justify-between gap-2">
@@ -97,7 +97,7 @@ export function SwitchProfileContextMenu({
                 )}
               </div>
               {profile.model && (
-                <span className="block truncate text-xs leading-4 text-gray-400 pl-6">
+                <span className="block truncate text-xs leading-4 text-muted-foreground pl-6">
                   {profile.model}
                 </span>
               )}

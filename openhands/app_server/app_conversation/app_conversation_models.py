@@ -183,6 +183,10 @@ class AppConversationStartRequest(OpenHandsModel):
     pr_number: list[int] = Field(default_factory=list)
     parent_conversation_id: OpenHandsUUID | None = None
     agent_type: AgentType = Field(default=AgentType.DEFAULT)
+    project_template: str | None = Field(
+        default=None,
+        description='CISAI project template id used to seed agents, skills, and folders.',
+    )
 
     public: bool | None = None
 

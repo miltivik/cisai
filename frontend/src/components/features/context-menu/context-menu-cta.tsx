@@ -35,7 +35,7 @@ export function ContextMenuCTA() {
 
         <Typography.Text
           className={cn(
-            "text-[#8C8C8C] font-inter font-normal",
+            "text-muted-foreground font-inter font-normal",
             "text-[14px] leading-[20px]",
           )}
         >
@@ -51,8 +51,8 @@ export function ContextMenuCTA() {
             className={cn(
               "inline-flex items-center justify-center",
               "h-[40px] px-4 rounded-[4px]",
-              "bg-[#050505] border border-[#242424]",
-              "text-white hover:bg-white hover:text-black",
+              "bg-primary border border-primary",
+              "text-primary-foreground hover:opacity-90",
               "font-semibold text-sm",
             )}
           >

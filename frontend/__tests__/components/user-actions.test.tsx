@@ -1,17 +1,12 @@
-import { render, screen, waitFor, fireEvent, act } from "@testing-library/react";
+import { render, screen, waitFor, fireEvent } from "@testing-library/react";
 import { describe, expect, it, vi, afterEach, beforeEach, test } from "vitest";
 import userEvent from "@testing-library/user-event";
 import { QueryClientProvider, QueryClient } from "@tanstack/react-query";
-import { MemoryRouter, createRoutesStub } from "react-router";
-import { ReactElement } from "react";
-import { http, HttpResponse } from "msw";
+import { MemoryRouter } from "react-router";
 import { UserActions } from "#/components/features/sidebar/user-actions";
 import { organizationService } from "#/api/organization-service/organization-service.api";
 import { MOCK_PERSONAL_ORG, MOCK_TEAM_ORG_ACME } from "#/mocks/org-handlers";
 import { useSelectedOrganizationStore } from "#/stores/selected-organization-store";
-import { server } from "#/mocks/node";
-import { createMockWebClientConfig } from "#/mocks/settings-handlers";
-import { renderWithProviders } from "../../test-utils";
 
 vi.mock("react-router", async (importActual) => ({
   ...(await importActual()),
@@ -62,20 +57,6 @@ const renderUserActions = (props = { hasAvatar: true }) => {
   );
 };
 
-// RouterStub and render helper for menu close delay tests
-const RouterStubForMenuCloseDelay = createRoutesStub([
-  {
-    path: "/",
-    Component: () => (
-      <UserActions user={{ avatar_url: "https://example.com/avatar.png" }} />
-    ),
-  },
-]);
-
-const renderUserActionsForMenuCloseDelay = () => {
-  return renderWithProviders(<RouterStubForMenuCloseDelay initialEntries={["/"]} />);
-};
-
 // Create mocks for all the hooks we need
 const useIsAuthedMock = vi
   .fn()
@@ -107,10 +88,6 @@ describe("UserActions", () => {
   const onClickAccountSettingsMock = vi.fn();
   const onLogoutMock = vi.fn();
 
-  // Create a wrapper with MemoryRouter and renderWithProviders
-  const renderWithRouter = (ui: ReactElement) =>
-    renderWithProviders(<MemoryRouter>{ui}</MemoryRouter>);
-
   beforeEach(() => {
     // Reset all mocks to default values before each test
     useIsAuthedMock.mockReturnValue({ data: true, isLoading: false });
@@ -138,7 +115,7 @@ describe("UserActions", () => {
   it("should show context menu even when user has no avatar_url", async () => {
     renderUserActions();
     const userActions = screen.getByTestId("user-actions");
-    await user.hover(userActions);
+    await user.click(userActions);
 
     // Context menu SHOULD appear because user object exists (even with empty avatar_url)
     expect(screen.getByTestId("user-context-menu")).toBeInTheDocument();
@@ -157,7 +134,7 @@ describe("UserActions", () => {
 
     renderUserActions();
     const userActions = screen.getByTestId("user-actions");
-    await user.hover(userActions);
+    await user.click(userActions);
 
     // Context menu should still appear even when loading
     expect(screen.getByTestId("user-context-menu")).toBeInTheDocument();
@@ -166,7 +143,7 @@ describe("UserActions", () => {
   test("context menu should default to user role", async () => {
     renderUserActions();
     const userActions = screen.getByTestId("user-actions");
-    await user.hover(userActions);
+    await user.click(userActions);
 
     // Verify logout is present
     expect(screen.getByTestId("user-context-menu")).toHaveTextContent(
@@ -188,50 +165,59 @@ describe("UserActions", () => {
   test("should NOT show Team and Organization nav items when personal workspace is selected", async () => {
     renderUserActions();
     const userActions = screen.getByTestId("user-actions");
-    await user.hover(userActions);
+    await user.click(userActions);
 
     // Team and Organization nav links should NOT be visible when no org is selected (personal workspace)
     expect(screen.queryByText("Team")).not.toBeInTheDocument();
     expect(screen.queryByText("Organization")).not.toBeInTheDocument();
   });
 
-  it("should show context menu on hover", async () => {
+  it("should show context menu when avatar is clicked", async () => {
     renderUserActions();
 
     const userActions = screen.getByTestId("user-actions");
-    const contextMenu = screen.getByTestId("user-context-menu");
 
-    // Menu is in DOM but hidden via CSS (opacity-0, pointer-events-none)
-    expect(contextMenu.parentElement).toHaveClass("opacity-0");
-    expect(contextMenu.parentElement).toHaveClass("pointer-events-none");
+    // Menu is NOT in DOM until clicked
+    expect(screen.queryByTestId("user-context-menu")).not.toBeInTheDocument();
 
-    // Hover over the user actions area
-    await user.hover(userActions);
+    // Click the avatar to toggle the menu open
+    await user.click(userActions);
 
-    // Menu should be visible on hover (CSS classes change via group-hover)
-    expect(contextMenu).toBeVisible();
+    // Menu should be visible after click
+    expect(screen.getByTestId("user-context-menu")).toBeVisible();
   });
 
-  it("should use state-based visibility for hover behavior instead of CSS pseudo-element", async () => {
+  it("should toggle context menu closed when avatar is clicked while open", async () => {
     renderUserActions();
 
     const userActions = screen.getByTestId("user-actions");
-    await user.hover(userActions);
+
+    await user.click(userActions);
+    expect(screen.getByTestId("user-context-menu")).toBeInTheDocument();
+
+    // Clicking the avatar again should close the menu
+    await user.click(userActions);
+    expect(screen.queryByTestId("user-context-menu")).not.toBeInTheDocument();
+  });
+
+  it("should not apply pointer-events-none when the menu is open", async () => {
+    renderUserActions();
+
+    const userActions = screen.getByTestId("user-actions");
+    await user.click(userActions);
 
     const contextMenu = screen.getByTestId("user-context-menu");
-    const hoverBridgeContainer = contextMenu.parentElement;
+    const visibleContainer = contextMenu.parentElement;
 
-    // The component uses state-based visibility with a 500ms delay for diagonal mouse movement
-    // When visible, the container should have opacity-100 and pointer-events-auto
-    expect(hoverBridgeContainer?.className).toContain("opacity-100");
-    expect(hoverBridgeContainer?.className).toContain("pointer-events-auto");
+    // When visible, the wrapper should not block pointer events
+    expect(visibleContainer?.className).not.toContain("pointer-events-none");
   });
 
   describe("Org selector dropdown state reset when context menu hides", () => {
     // These tests verify that the org selector dropdown resets its internal
-    // state (search text, open/closed) when the context menu hides and
-    // reappears. The component uses a 500ms delay before hiding (to support
-    // diagonal mouse movement).
+    // state (search text, open/closed) when the context menu is closed and
+    // reopened. The component remounts the menu (via menuResetCount key) so
+    // dropdown state does not leak between opens.
 
     beforeEach(() => {
       vi.spyOn(organizationService, "getOrganizations").mockResolvedValue({
@@ -241,88 +227,30 @@ describe("UserActions", () => {
       useSelectedOrganizationStore.setState({ organizationId: null });
     });
 
-    it("should reset org selector search text when context menu hides and reappears", async () => {
+    it("should reset org selector state when context menu hides and reappears", async () => {
       renderUserActions();
       const userActions = screen.getByTestId("user-actions");
 
-      // Hover to show context menu
-      await user.hover(userActions);
+      // Click to show context menu
+      await user.click(userActions);
 
       // Wait for orgs to load and auto-select
       await waitFor(() => {
-        expect(screen.getByRole("combobox")).toHaveValue(
+        expect(screen.getByTestId("dropdown-trigger")).toHaveTextContent(
           MOCK_PERSONAL_ORG.name,
         );
       });
 
-      // Open dropdown and type search text
-      const trigger = screen.getByTestId("dropdown-trigger");
-      await user.click(trigger);
-      const input = screen.getByRole("combobox");
-      await user.clear(input);
-      await user.type(input, "search text");
-      expect(input).toHaveValue("search text");
+      // Toggle the menu closed by clicking the avatar again
+      await user.click(userActions);
+      expect(screen.queryByTestId("user-context-menu")).not.toBeInTheDocument();
 
-      // Unhover to trigger hide timeout, then wait for the 500ms delay to complete
-      await user.unhover(userActions);
+      // Reopen the menu
+      await user.click(userActions);
 
-      // Wait for the 500ms hide delay to complete and menu to actually hide
-      await waitFor(
-        () => {
-          // The menu resets when it actually hides (after 500ms delay)
-          // After hiding, hovering again should show a fresh menu
-        },
-        { timeout: 600 },
-      );
-
-      // Wait a bit more for the timeout to fire
-      await new Promise((resolve) => setTimeout(resolve, 550));
-
-      // Now hover again to show the menu
-      await user.hover(userActions);
-
-      // Org selector should be reset — showing selected org name, not search text
+      // Org selector trigger should still show the selected org name (state reset)
       await waitFor(() => {
-        expect(screen.getByRole("combobox")).toHaveValue(
-          MOCK_PERSONAL_ORG.name,
-        );
-      });
-    });
-
-    it("should reset dropdown to collapsed state when context menu hides and reappears", async () => {
-      renderUserActions();
-      const userActions = screen.getByTestId("user-actions");
-
-      // Hover to show context menu
-      await user.hover(userActions);
-
-      // Wait for orgs to load
-      await waitFor(() => {
-        expect(screen.getByRole("combobox")).toHaveValue(
-          MOCK_PERSONAL_ORG.name,
-        );
-      });
-
-      // Open dropdown and type to change its state
-      const trigger = screen.getByTestId("dropdown-trigger");
-      await user.click(trigger);
-      const input = screen.getByRole("combobox");
-      await user.clear(input);
-      await user.type(input, "Acme");
-      expect(input).toHaveValue("Acme");
-
-      // Unhover to trigger hide timeout
-      await user.unhover(userActions);
-
-      // Wait for the 500ms hide delay to complete
-      await new Promise((resolve) => setTimeout(resolve, 550));
-
-      // Now hover again to show the menu
-      await user.hover(userActions);
-
-      // Wait for fresh component with org data
-      await waitFor(() => {
-        expect(screen.getByRole("combobox")).toHaveValue(
+        expect(screen.getByTestId("dropdown-trigger")).toHaveTextContent(
           MOCK_PERSONAL_ORG.name,
         );
       });
@@ -332,87 +260,64 @@ describe("UserActions", () => {
         "aria-expanded",
         "false",
       );
-      // No option elements should be rendered
-      expect(screen.queryAllByRole("option")).toHaveLength(0);
     });
   });
 
-  describe("menu close delay", () => {
+  describe("menu close behavior", () => {
     beforeEach(() => {
-      vi.useFakeTimers();
       useSelectedOrganizationStore.setState({ organizationId: "1" });
-
-      // Mock config to return SaaS mode so useShouldShowUserFeatures returns true
-      server.use(
-        http.get("/api/v1/web-client/config", () =>
-          HttpResponse.json(createMockWebClientConfig({ app_mode: "saas" })),
-        ),
-      );
     });
 
-    afterEach(() => {
-      vi.useRealTimers();
-      server.resetHandlers();
-    });
-
-    it("should keep menu visible when mouse leaves and re-enters within 500ms", async () => {
-      // Arrange - render and wait for queries to settle
-      renderUserActionsForMenuCloseDelay();
-      await act(async () => {
-        await vi.runAllTimersAsync();
-      });
-
+    it("should close the menu when clicking outside the container", async () => {
+      renderUserActions();
       const userActions = screen.getByTestId("user-actions");
 
-      // Act - open menu
-      await act(async () => {
-        fireEvent.mouseEnter(userActions);
-      });
-
-      // Assert - menu is visible
+      // Open the menu
+      await user.click(userActions);
       expect(screen.getByTestId("user-context-menu")).toBeInTheDocument();
 
-      // Act - leave and re-enter within 500ms
-      await act(async () => {
-        fireEvent.mouseLeave(userActions);
-        await vi.advanceTimersByTimeAsync(200);
-        fireEvent.mouseEnter(userActions);
-      });
+      // Click somewhere outside the menu and the avatar
+      await user.click(document.body);
 
-      // Assert - menu should still be visible after waiting (pending close was cancelled)
-      await act(async () => {
-        await vi.advanceTimersByTimeAsync(500);
+      // Menu should be dismissed
+      await waitFor(() => {
+        expect(
+          screen.queryByTestId("user-context-menu"),
+        ).not.toBeInTheDocument();
       });
-      expect(screen.getByTestId("user-context-menu")).toBeInTheDocument();
     });
 
-    it("should not close menu before 500ms delay when mouse leaves", async () => {
-      // Arrange - render and wait for queries to settle
-      renderUserActionsForMenuCloseDelay();
-      await act(async () => {
-        await vi.runAllTimersAsync();
-      });
-
+    it("should toggle closed when clicking the avatar while it is open", async () => {
+      renderUserActions();
       const userActions = screen.getByTestId("user-actions");
 
-      // Act - open menu
-      await act(async () => {
-        fireEvent.mouseEnter(userActions);
-      });
-
-      // Assert - menu is visible
+      // Open the menu
+      await user.click(userActions);
       expect(screen.getByTestId("user-context-menu")).toBeInTheDocument();
 
-      // Act - leave without re-entering, but check before timeout expires
-      await act(async () => {
-        fireEvent.mouseLeave(userActions);
-        await vi.advanceTimersByTimeAsync(400); // Before the 500ms delay
-      });
+      // Clicking the avatar again should TOGGLE closed, not be intercepted by
+      // the outside-click handler.
+      await user.click(userActions);
 
-      // Assert - menu should still be visible (delay hasn't expired yet)
-      // Note: The menu is always in DOM but with opacity-0 when closed.
-      // This test verifies the state hasn't changed yet (delay is working).
+      expect(screen.queryByTestId("user-context-menu")).not.toBeInTheDocument();
+    });
+
+    it("should close the menu when Escape is pressed", async () => {
+      renderUserActions();
+      const userActions = screen.getByTestId("user-actions");
+
+      // Open the menu
+      await user.click(userActions);
       expect(screen.getByTestId("user-context-menu")).toBeInTheDocument();
+
+      // Press Escape
+      fireEvent.keyDown(document, { key: "Escape" });
+
+      await waitFor(() => {
+        expect(
+          screen.queryByTestId("user-context-menu"),
+        ).not.toBeInTheDocument();
+      });
     });
   });
 });

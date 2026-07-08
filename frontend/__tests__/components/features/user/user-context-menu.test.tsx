@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, test, vi } from "vitest";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -18,6 +18,9 @@ import { OrganizationMember } from "#/types/org";
 import { useSelectedOrganizationStore } from "#/stores/selected-organization-store";
 import { createMockWebClientConfig } from "#/mocks/settings-handlers";
 
+// Import the mocked modules
+import * as breakpoint from "#/hooks/use-breakpoint";
+
 // Mock useBreakpoint hook
 vi.mock("#/hooks/use-breakpoint", () => ({
   useBreakpoint: vi.fn(() => false), // Default to desktop (not mobile)
@@ -29,9 +32,6 @@ vi.mock("#/hooks/use-client-analytics", () => ({
     trackEnterpriseLeadFormSubmitted: vi.fn(),
   }),
 }));
-
-// Import the mocked modules
-import * as breakpoint from "#/hooks/use-breakpoint";
 
 type UserContextMenuProps = GetComponentPropTypes<typeof UserContextMenu>;
 
@@ -64,14 +64,15 @@ const renderUserContextMenu = ({
       onOpenInviteModal={onOpenInviteModal}
     />,
     {
-    wrapper: ({ children }) => (
-      <MemoryRouter>
-        <QueryClientProvider client={new QueryClient()}>
-          {children}
-        </QueryClientProvider>
-      </MemoryRouter>
-    ),
-  });
+      wrapper: ({ children }) => (
+        <MemoryRouter>
+          <QueryClientProvider client={new QueryClient()}>
+            {children}
+          </QueryClientProvider>
+        </MemoryRouter>
+      ),
+    },
+  );
 
 const { navigateMock } = vi.hoisted(() => ({
   navigateMock: vi.fn(),
@@ -153,7 +154,11 @@ describe("UserContextMenu", () => {
       createMockWebClientConfig({ app_mode: "saas" }),
     );
 
-    renderUserContextMenu({ type: "member", onClose: vi.fn, onOpenInviteModal: vi.fn });
+    renderUserContextMenu({
+      type: "member",
+      onClose: vi.fn,
+      onOpenInviteModal: vi.fn,
+    });
 
     screen.getByTestId("org-selector");
 
@@ -168,9 +173,7 @@ describe("UserContextMenu", () => {
     expect(
       screen.queryByText("ORG$ORGANIZATION_MEMBERS"),
     ).not.toBeInTheDocument();
-    expect(
-      screen.queryByText("COMMON$ORGANIZATION"),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByText("COMMON$ORGANIZATION")).not.toBeInTheDocument();
   });
 
   it("should render navigation items from SAAS_NAV_ITEMS (except organization-members/org)", async () => {
@@ -186,12 +189,16 @@ describe("UserContextMenu", () => {
           hide_users_page: false,
           hide_billing_page: false,
           hide_integrations_page: false,
-        enable_onboarding: false,
+          enable_onboarding: false,
         },
       }),
     );
 
-    renderUserContextMenu({ type: "member", onClose: vi.fn, onOpenInviteModal: vi.fn });
+    renderUserContextMenu({
+      type: "member",
+      onClose: vi.fn,
+      onOpenInviteModal: vi.fn,
+    });
 
     // In SaaS, personal LLM/Condenser/Verification routes are hidden in favor
     // of /settings/org-defaults/* (visible only when an org is selected, which
@@ -231,14 +238,18 @@ describe("UserContextMenu", () => {
           hide_users_page: false,
           hide_billing_page: false,
           hide_integrations_page: false,
-        enable_onboarding: false,
+          enable_onboarding: false,
         },
       }),
     );
 
     seedActiveUser({ role: "admin" });
 
-    renderUserContextMenu({ type: "admin", onClose: vi.fn, onOpenInviteModal: vi.fn });
+    renderUserContextMenu({
+      type: "admin",
+      onClose: vi.fn,
+      onOpenInviteModal: vi.fn,
+    });
 
     // Wait for config to load and verify that navigation items are rendered (except organization-members/org which are filtered out)
     const expectedItems = SAAS_NAV_ITEMS.filter(
@@ -256,14 +267,22 @@ describe("UserContextMenu", () => {
   });
 
   it("should not display Organization Members menu item for regular users (filtered out)", () => {
-    renderUserContextMenu({ type: "member", onClose: vi.fn, onOpenInviteModal: vi.fn });
+    renderUserContextMenu({
+      type: "member",
+      onClose: vi.fn,
+      onOpenInviteModal: vi.fn,
+    });
 
     // Organization Members is filtered out from nav items for all users
     expect(screen.queryByText("Organization Members")).not.toBeInTheDocument();
   });
 
   it("should render a documentation link", () => {
-    renderUserContextMenu({ type: "member", onClose: vi.fn, onOpenInviteModal: vi.fn });
+    renderUserContextMenu({
+      type: "member",
+      onClose: vi.fn,
+      onOpenInviteModal: vi.fn,
+    });
 
     const docsLink = screen.getByText("SIDEBAR$DOCS").closest("a");
     expect(docsLink).toHaveAttribute("href", "https://docs.openhands.dev");
@@ -284,14 +303,18 @@ describe("UserContextMenu", () => {
             hide_users_page: false,
             hide_billing_page: false,
             hide_integrations_page: false,
-        enable_onboarding: false,
+            enable_onboarding: false,
           },
         }),
       );
     });
 
     it("should render OSS_NAV_ITEMS when in OSS mode", async () => {
-      renderUserContextMenu({ type: "member", onClose: vi.fn, onOpenInviteModal: vi.fn });
+      renderUserContextMenu({
+        type: "member",
+        onClose: vi.fn,
+        onOpenInviteModal: vi.fn,
+      });
 
       // Wait for the config to load and OSS nav items to appear
       await waitFor(() => {
@@ -307,7 +330,11 @@ describe("UserContextMenu", () => {
     });
 
     it("should not display Organization Members menu item in OSS mode", async () => {
-      renderUserContextMenu({ type: "member", onClose: vi.fn, onOpenInviteModal: vi.fn });
+      renderUserContextMenu({
+        type: "member",
+        onClose: vi.fn,
+        onOpenInviteModal: vi.fn,
+      });
 
       // Wait for the config to load
       await waitFor(() => {
@@ -321,7 +348,11 @@ describe("UserContextMenu", () => {
     });
 
     it("should not display logout button in OSS mode", async () => {
-      renderUserContextMenu({ type: "member", onClose: vi.fn, onOpenInviteModal: vi.fn });
+      renderUserContextMenu({
+        type: "member",
+        onClose: vi.fn,
+        onOpenInviteModal: vi.fn,
+      });
 
       // Wait for the config to load
       await waitFor(() => {
@@ -349,12 +380,16 @@ describe("UserContextMenu", () => {
             hide_users_page: false,
             hide_billing_page: false,
             hide_integrations_page: false,
-        enable_onboarding: false,
+            enable_onboarding: false,
           },
         }),
       );
 
-      renderUserContextMenu({ type: "member", onClose: vi.fn, onOpenInviteModal: vi.fn });
+      renderUserContextMenu({
+        type: "member",
+        onClose: vi.fn,
+        onOpenInviteModal: vi.fn,
+      });
 
       await waitFor(() => {
         // Other nav items should still be visible
@@ -379,7 +414,7 @@ describe("UserContextMenu", () => {
             hide_users_page: false,
             hide_billing_page: false,
             hide_integrations_page: false,
-        enable_onboarding: false,
+            enable_onboarding: false,
           },
         }),
       );
@@ -393,7 +428,11 @@ describe("UserContextMenu", () => {
         organizationId: MOCK_PERSONAL_ORG.id,
       });
 
-      renderUserContextMenu({ type: "member", onClose: vi.fn, onOpenInviteModal: vi.fn });
+      renderUserContextMenu({
+        type: "member",
+        onClose: vi.fn,
+        onOpenInviteModal: vi.fn,
+      });
 
       await waitFor(() => {
         expect(
@@ -419,7 +458,11 @@ describe("UserContextMenu", () => {
       createMockUser({ role: "admin", org_id: MOCK_TEAM_ORG_ACME.id }),
     );
 
-    renderUserContextMenu({ type: "admin", onClose: vi.fn, onOpenInviteModal: vi.fn });
+    renderUserContextMenu({
+      type: "admin",
+      onClose: vi.fn,
+      onOpenInviteModal: vi.fn,
+    });
 
     screen.getByTestId("org-selector");
     // Wait for orgs to load so org management items appear
@@ -446,7 +489,11 @@ describe("UserContextMenu", () => {
       createMockUser({ role: "owner", org_id: MOCK_TEAM_ORG_ACME.id }),
     );
 
-    renderUserContextMenu({ type: "owner", onClose: vi.fn, onOpenInviteModal: vi.fn });
+    renderUserContextMenu({
+      type: "owner",
+      onClose: vi.fn,
+      onOpenInviteModal: vi.fn,
+    });
 
     screen.getByTestId("org-selector");
     // Wait for orgs to load so org management items appear
@@ -463,7 +510,11 @@ describe("UserContextMenu", () => {
     );
 
     const logoutSpy = vi.spyOn(AuthService, "logout");
-    renderUserContextMenu({ type: "member", onClose: vi.fn, onOpenInviteModal: vi.fn });
+    renderUserContextMenu({
+      type: "member",
+      onClose: vi.fn,
+      onOpenInviteModal: vi.fn,
+    });
 
     // Wait for config to load so logout button appears
     const logoutButton = await screen.findByText("ACCOUNT_SETTINGS$LOGOUT");
@@ -485,14 +536,18 @@ describe("UserContextMenu", () => {
           hide_users_page: false,
           hide_billing_page: false,
           hide_integrations_page: false,
-        enable_onboarding: false,
+          enable_onboarding: false,
         },
       }),
     );
 
     seedActiveUser({ role: "admin" });
 
-    renderUserContextMenu({ type: "admin", onClose: vi.fn, onOpenInviteModal: vi.fn });
+    renderUserContextMenu({
+      type: "admin",
+      onClose: vi.fn,
+      onOpenInviteModal: vi.fn,
+    });
 
     // Wait for config to load and test a few representative nav items have the correct href
     await waitFor(() => {
@@ -532,7 +587,11 @@ describe("UserContextMenu", () => {
       createMockUser({ role: "admin", org_id: MOCK_TEAM_ORG_ACME.id }),
     );
 
-    renderUserContextMenu({ type: "admin", onClose: vi.fn, onOpenInviteModal: vi.fn });
+    renderUserContextMenu({
+      type: "admin",
+      onClose: vi.fn,
+      onOpenInviteModal: vi.fn,
+    });
 
     // Wait for nav items to load. The Org Members link may appear if permissions are met.
     await waitFor(() => {
@@ -562,7 +621,11 @@ describe("UserContextMenu", () => {
       createMockUser({ role: "admin", org_id: MOCK_TEAM_ORG_ACME.id }),
     );
 
-    renderUserContextMenu({ type: "admin", onClose: vi.fn, onOpenInviteModal: vi.fn });
+    renderUserContextMenu({
+      type: "admin",
+      onClose: vi.fn,
+      onOpenInviteModal: vi.fn,
+    });
 
     // Wait for nav items to load. The Organization link may appear if permissions are met.
     await waitFor(() => {
@@ -575,7 +638,11 @@ describe("UserContextMenu", () => {
 
   it("should call the onClose handler when clicking outside the context menu", async () => {
     const onCloseMock = vi.fn();
-    renderUserContextMenu({ type: "member", onClose: onCloseMock, onOpenInviteModal: vi.fn });
+    renderUserContextMenu({
+      type: "member",
+      onClose: onCloseMock,
+      onOpenInviteModal: vi.fn,
+    });
 
     const contextMenu = screen.getByTestId("user-context-menu");
     await userEvent.click(contextMenu);
@@ -601,7 +668,11 @@ describe("UserContextMenu", () => {
     seedActiveUser({ role: "owner" });
 
     const onCloseMock = vi.fn();
-    renderUserContextMenu({ type: "owner", onClose: onCloseMock, onOpenInviteModal: vi.fn });
+    renderUserContextMenu({
+      type: "owner",
+      onClose: onCloseMock,
+      onOpenInviteModal: vi.fn,
+    });
 
     // Wait for config to load so logout button appears
     const logoutButton = await screen.findByText("ACCOUNT_SETTINGS$LOGOUT");
@@ -641,7 +712,11 @@ describe("UserContextMenu", () => {
       // Pre-select the personal org in the Zustand store
       useSelectedOrganizationStore.setState({ organizationId: "1" });
 
-      renderUserContextMenu({ type: "admin", onClose: vi.fn, onOpenInviteModal: vi.fn });
+      renderUserContextMenu({
+        type: "admin",
+        onClose: vi.fn,
+        onOpenInviteModal: vi.fn,
+      });
 
       // Wait for org selector to load and org management buttons to disappear
       // (they disappear when personal org is selected)
@@ -651,9 +726,7 @@ describe("UserContextMenu", () => {
         ).not.toBeInTheDocument();
       });
 
-      expect(
-        screen.queryByText("COMMON$ORGANIZATION"),
-      ).not.toBeInTheDocument();
+      expect(screen.queryByText("COMMON$ORGANIZATION")).not.toBeInTheDocument();
     });
 
     it("should not show Billing settings item when team org is selected", async () => {
@@ -673,7 +746,11 @@ describe("UserContextMenu", () => {
         status: "active",
       });
 
-      renderUserContextMenu({ type: "admin", onClose: vi.fn, onOpenInviteModal: vi.fn });
+      renderUserContextMenu({
+        type: "admin",
+        onClose: vi.fn,
+        onOpenInviteModal: vi.fn,
+      });
 
       // Wait for org selector to load and billing to disappear
       // (billing disappears when team org is selected)
@@ -728,7 +805,7 @@ describe("UserContextMenu", () => {
           hide_users_page: false,
           hide_billing_page: false,
           hide_integrations_page: false,
-        enable_onboarding: false,
+          enable_onboarding: false,
         },
       }),
     );
@@ -739,32 +816,42 @@ describe("UserContextMenu", () => {
 
     const user = userEvent.setup();
     const onCloseMock = vi.fn();
-    renderUserContextMenu({ type: "member", onClose: onCloseMock, onOpenInviteModal: vi.fn });
+    renderUserContextMenu({
+      type: "member",
+      onClose: onCloseMock,
+      onOpenInviteModal: vi.fn,
+    });
 
     // Wait for org selector to appear (it may take a moment for config to load)
     const orgSelector = await screen.findByTestId("org-selector");
     expect(orgSelector).toBeInTheDocument();
 
-    // Wait for organizations to load (indicated by org name appearing in the dropdown)
+    // Wait for organizations to load (indicated by org name appearing in the trigger button)
     // INITIAL_MOCK_ORGS[0] is a personal org, so it displays "Personal Workspace"
+    const trigger = screen.getByTestId("dropdown-trigger");
     await waitFor(() => {
-      expect(screen.getByRole("combobox")).toHaveValue("Personal Workspace");
+      expect(trigger).toHaveTextContent("Personal Workspace");
     });
 
     // Open the dropdown by clicking the trigger
-    const trigger = screen.getByTestId("dropdown-trigger");
     await user.click(trigger);
 
-    // Select a different organization
-    const orgOption = screen.getByRole("option", {
+    // Select a different organization. The new component renders options as
+    // menuitemradio buttons inside a menu role instead of option/listbox.
+    const menu = await screen.findByRole("menu");
+    const orgOption = within(menu).getByRole("menuitemradio", {
       name: INITIAL_MOCK_ORGS[1].name,
     });
     await user.click(orgOption);
 
     expect(onCloseMock).not.toHaveBeenCalled();
 
-    // Verify that the dropdown shows the selected organization
-    expect(screen.getByRole("combobox")).toHaveValue(INITIAL_MOCK_ORGS[1].name);
+    // Verify that the trigger button shows the new organization
+    await waitFor(() => {
+      expect(screen.getByTestId("dropdown-trigger")).toHaveTextContent(
+        INITIAL_MOCK_ORGS[1].name,
+      );
+    });
   });
 
   describe("Context Menu CTA", () => {
@@ -782,12 +869,16 @@ describe("UserContextMenu", () => {
             hide_users_page: false,
             hide_billing_page: false,
             hide_integrations_page: false,
-        enable_onboarding: false,
+            enable_onboarding: false,
           },
         }),
       );
 
-      renderUserContextMenu({ type: "member", onClose: vi.fn, onOpenInviteModal: vi.fn });
+      renderUserContextMenu({
+        type: "member",
+        onClose: vi.fn,
+        onOpenInviteModal: vi.fn,
+      });
 
       await waitFor(() => {
         expect(screen.getByTestId("context-menu-cta")).toBeInTheDocument();
@@ -801,7 +892,11 @@ describe("UserContextMenu", () => {
         createMockWebClientConfig({ app_mode: "oss" }),
       );
 
-      renderUserContextMenu({ type: "member", onClose: vi.fn, onOpenInviteModal: vi.fn });
+      renderUserContextMenu({
+        type: "member",
+        onClose: vi.fn,
+        onOpenInviteModal: vi.fn,
+      });
 
       await waitFor(() => {
         expect(screen.getByTestId("user-context-menu")).toBeInTheDocument();
@@ -823,14 +918,18 @@ describe("UserContextMenu", () => {
             hide_users_page: false,
             hide_billing_page: false,
             hide_integrations_page: false,
-        enable_onboarding: false,
+            enable_onboarding: false,
           },
         }),
       );
       // Set mobile mode
       vi.mocked(breakpoint.useBreakpoint).mockReturnValue(true);
 
-      renderUserContextMenu({ type: "member", onClose: vi.fn, onOpenInviteModal: vi.fn });
+      renderUserContextMenu({
+        type: "member",
+        onClose: vi.fn,
+        onOpenInviteModal: vi.fn,
+      });
 
       await waitFor(() => {
         expect(screen.getByTestId("user-context-menu")).toBeInTheDocument();
@@ -853,12 +952,16 @@ describe("UserContextMenu", () => {
             hide_users_page: false,
             hide_billing_page: false,
             hide_integrations_page: false,
-        enable_onboarding: false,
+            enable_onboarding: false,
           },
         }),
       );
 
-      renderUserContextMenu({ type: "member", onClose: vi.fn, onOpenInviteModal: vi.fn });
+      renderUserContextMenu({
+        type: "member",
+        onClose: vi.fn,
+        onOpenInviteModal: vi.fn,
+      });
 
       await waitFor(() => {
         expect(screen.getByTestId("user-context-menu")).toBeInTheDocument();

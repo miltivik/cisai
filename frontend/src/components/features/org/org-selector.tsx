@@ -6,15 +6,17 @@ import { useOrganizations } from "#/hooks/query/use-organizations";
 import { useShouldHideOrgSelector } from "#/hooks/use-should-hide-org-selector";
 import { I18nKey } from "#/i18n/declaration";
 import { Organization } from "#/types/org";
-import { Dropdown } from "#/ui/dropdown/dropdown";
+import {
+  NativeActionDropdown,
+  type ActionDropdownNode,
+} from "#/components/ui/action-dropdown";
 
 export function OrgSelector() {
   const { t } = useTranslation();
   const { organizationId } = useSelectedOrganizationId();
-  const { data, isLoading } = useOrganizations();
+  const { data } = useOrganizations();
   const organizations = data?.organizations;
-  const { mutate: switchOrganization, isPending: isSwitching } =
-    useSwitchOrganization();
+  const { mutate: switchOrganization } = useSwitchOrganization();
   const shouldHideSelector = useShouldHideOrgSelector();
 
   const getOrgDisplayName = React.useCallback(
@@ -31,37 +33,41 @@ export function OrgSelector() {
     return organizations?.[0];
   }, [organizationId, organizations]);
 
+  const items: ActionDropdownNode[] = React.useMemo(
+    () =>
+      organizations?.map((org) => ({
+        id: org.id,
+        name: getOrgDisplayName(org),
+      })) ?? [],
+    [organizations, getOrgDisplayName],
+  );
+
+  const handleValueChange = (id: string) => {
+    if (id && id !== organizationId) {
+      const org = organizations?.find((o) => o.id === id);
+      if (!org) return;
+      switchOrganization({
+        orgId: org.id,
+        orgName: getOrgDisplayName(org),
+        isPersonal: org.is_personal ?? false,
+      });
+    }
+  };
+
   if (shouldHideSelector) {
     return null;
   }
 
   return (
-    <Dropdown
-      testId="org-selector"
-      key={`${selectedOrg?.id}-${selectedOrg?.name}`}
-      defaultValue={{
-        label: selectedOrg ? getOrgDisplayName(selectedOrg) : "",
-        value: selectedOrg?.id || "",
-      }}
-      onChange={(item) => {
-        if (item && item.value !== organizationId) {
-          const org = organizations?.find((o) => o.id === item.value);
-          switchOrganization({
-            orgId: item.value,
-            orgName: item.label,
-            isPersonal: org?.is_personal ?? false,
-          });
-        }
-      }}
+    <NativeActionDropdown
+      items={items}
+      value={selectedOrg?.id}
+      onValueChange={handleValueChange}
+      label={t(I18nKey.ORG$SELECT_ORGANIZATION_PLACEHOLDER)}
       placeholder={t(I18nKey.ORG$SELECT_ORGANIZATION_PLACEHOLDER)}
-      loading={isLoading || isSwitching}
-      options={
-        organizations?.map((org) => ({
-          value: org.id,
-          label: getOrgDisplayName(org),
-        })) || []
-      }
-      className="bg-[#1F1F1F66] border-[#242424]"
+      testId="org-selector"
+      triggerTestId="dropdown-trigger"
+      className="max-w-[260px] bg-[#1F1F1F66]"
     />
   );
 }

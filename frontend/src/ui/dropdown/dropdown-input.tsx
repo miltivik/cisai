@@ -18,8 +18,8 @@ export function DropdownInput({
         placeholder,
         disabled: isDisabled,
         className: cn(
-          "flex-1 min-w-0 outline-none bg-transparent text-white",
-          "placeholder:italic placeholder:text-tertiary-alt",
+          "flex-1 min-w-0 outline-none bg-transparent text-foreground",
+          "placeholder:italic placeholder:text-muted-foreground",
         ),
       })}
     />
