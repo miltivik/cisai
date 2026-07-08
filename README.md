@@ -75,13 +75,3 @@ Todo nuestro trabajo está disponible bajo la licencia MIT.
 Las imágenes Docker core `openhands` y `agent-server` también son plenamente MIT.
 
 If you need help with anything, or just want to chat, [come find us on Slack](https://dub.sh/openhands).
-
-<hr>
-
-### Thank You to Our Contributors
-
-<div align="center">
-
-[![CISAI Contributors](https://assets.openhands.dev/readme/openhands-openhands-contributors.svg)](https://github.com/CISAI/CISAI/graphs/contributors)
-
-</div>
