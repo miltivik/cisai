@@ -36,17 +36,22 @@ This fork adds CISAI extensions on top of the CISAI local GUI:
 
 The default new-conversation card lets you choose a CISAI template before the Docker sandbox starts.
 
-### CISAI Software Agent SDK
-The SDK is a composable Python library that contains all of our agentic tech. It's the engine that powers everything else below.
-
-Define agents in code, then run them locally or scale to thousands of agents across your own infrastructure.
-
-[View the source](https://github.com/CISAI/software-agent-sdk/)
-
 ### CISAI CLI
-The CLI is the fastest way to drive CISAI operator agents from the terminal. You can power it with Claude, GPT, or any other LLM.
+The CLI is the primary way to drive CISAI operator agents from the terminal. On startup it prints the CISAI banner with a crimson→fire gradient, then exposes the orchestration commands. It is the engine that powers everything else below: instantiates the **Conductor** orchestrator, fans the brief out to the specialized agents, and prints the plan and each agent's output. The agents invoked are CISAI's own offensive subagents (spectre, breach, byte, ghost, shade, masque, bastion, anchor, deadeye, forge) — never the default OpenHands agents.
 
-[Check out the docs](https://github.com/CISAI/CISAI-CLI) or [view the source](https://github.com/CISAI/CISAI-CLI)
+**Levantar la CLI** (desde la raíz del repo, con el paquete `openhands` en el `PYTHONPATH`):
+
+```bash
+# desde la raíz del repositorio
+python -m openhands.cisai.cli agents                                   # lista agentes y su propósito
+python -m openhands.cisai.cli templates                                 # lista plantillas de proyecto
+python -m openhands.cisai.cli run "footprint acme.com" --agent spectre # ejecuta un solo agente
+python -m openhands.cisai.cli run "breach acme.com" --template adversary_simulation  # fan-out completo
+```
+
+Si prefieres el comando `cisai`, instala el paquete en modo editable (`pip install -e .`) y úsalo igual, reemplazando `python -m openhands.cisai.cli` por `cisai`.
+
+View the source in this repo (`openhands/cisai/cli/`).
 
 ### CISAI Local GUI
 Use the Local GUI for running agents on your laptop. It comes with a REST API and a single-page React application purpose-built for orchestrating operator agents and reviewing their output.
