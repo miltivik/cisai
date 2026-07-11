@@ -98,6 +98,7 @@ export default defineConfig(({ mode }) => {
       },
       watch: {
         ignored: ["**/node_modules/**", "**/.git/**"],
+        usePolling: true,
       },
     },
     ssr: {

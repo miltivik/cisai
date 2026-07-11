@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, fireEvent } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { ContextMenuContainer } from "#/components/features/context-menu/context-menu-container";
@@ -17,6 +17,17 @@ describe("ContextMenuContainer", () => {
 
     expect(screen.getByTestId("child-1")).toBeInTheDocument();
     expect(screen.getByTestId("child-2")).toBeInTheDocument();
+  });
+
+  it("should call onClose when Escape is pressed", () => {
+    render(
+      <ContextMenuContainer onClose={onCloseMock} testId="test-container">
+        <div>Content</div>
+      </ContextMenuContainer>,
+    );
+
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(onCloseMock).toHaveBeenCalledOnce();
   });
 
   it("should apply consistent base styling", () => {
